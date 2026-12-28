@@ -87,7 +87,6 @@
   }
   .profile-card strong { color: var(--text); }
   .profile-card .pr { color: var(--accent); font-size: 18px; font-weight: 700; margin: 4px 0; }
-
   #gameScreen header {
     display: flex; align-items: center; gap: 12px;
     padding: 10px 16px; background: var(--panel);
@@ -108,7 +107,6 @@
   }
   button:hover:not(:disabled) { background: var(--btn-hover); }
   button:disabled { opacity: .4; cursor: default; }
-
   #board {
     display: grid;
     grid-template-columns: repeat(8, var(--cell));
@@ -166,7 +164,6 @@
   }
   #log .num { color: var(--text-dim); opacity: .6; }
   #undo { width: 100%; padding: 10px; font-size: 14px; }
-
   .lb-row {
     display: flex; align-items: center; gap: 12px;
     padding: 12px 16px; background: var(--panel); border-radius: 10px;
@@ -178,7 +175,6 @@
   .lb-games { color: var(--text-dim); font-size: 12px; }
   .lb-row.me .lb-games { color: rgba(255,255,255,.8); }
   .lb-rating { font-weight: 700; font-family: ui-monospace, monospace; min-width: 50px; text-align: right; }
-
   .modal {
     position: fixed; inset: 0; background: rgba(0,0,0,.7);
     display: none; align-items: center; justify-content: center;
@@ -225,7 +221,6 @@
 </head>
 <body class="theme-dark">
 
-<!-- ГЛАВНОЕ МЕНЮ -->
 <div id="homeScreen" class="screen active">
   <div class="home-content">
     <h1>♟ Шахматы</h1>
@@ -240,7 +235,6 @@
   </div>
 </div>
 
-<!-- МЕНЮ БОТА -->
 <div id="botMenu" class="screen">
   <div class="home-content">
     <h1>Игра с ботом</h1>
@@ -257,7 +251,6 @@
   </div>
 </div>
 
-<!-- МЕНЮ ОНЛАЙНА -->
 <div id="onlineMenu" class="screen">
   <div class="home-content">
     <h1>Игра онлайн</h1>
@@ -274,7 +267,6 @@
   </div>
 </div>
 
-<!-- ТАБЛИЦА РЕЙТИНГА -->
 <div id="leaderboardScreen" class="screen">
   <div class="home-content" style="max-width: 560px;">
     <h1>🏆 Таблица рейтинга</h1>
@@ -283,7 +275,6 @@
   </div>
 </div>
 
-<!-- ИГРА -->
 <div id="gameScreen" class="screen">
   <header>
     <h1>♟</h1>
@@ -303,7 +294,6 @@
   </main>
 </div>
 
-<!-- ПРЕВРАЩЕНИЕ -->
 <div id="promoModal" class="modal">
   <div class="modal-card" style="max-width: 340px; text-align: center;">
     <h2>Превращение пешки</h2>
@@ -311,7 +301,6 @@
   </div>
 </div>
 
-<!-- РЕЗУЛЬТАТ -->
 <div id="resultModal" class="modal">
   <div class="modal-card" style="text-align:center; max-width: 340px;">
     <div id="resultEmoji" style="font-size:64px; margin-bottom:8px"></div>
@@ -321,7 +310,6 @@
   </div>
 </div>
 
-<!-- НАСТРОЙКИ -->
 <div id="settingsModal" class="modal">
   <div class="modal-card">
     <h2>⚙ Настройки</h2>
@@ -399,18 +387,16 @@
 </div>
 
 <script>
-/* ============================================================
-   FIREBASE CONFIG — вставьте сюда свой объект из Firebase Console
-   Если не настроить — рейтинг работает локально, без таблицы.
-   ============================================================ */
+/* ================= ВАШ FIREBASE КОНФИГ ================= */
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR.firebaseapp.com",
-  databaseURL: "https://YOUR-default-rtdb.firebaseio.com",
-  projectId: "YOUR",
-  storageBucket: "YOUR.appspot.com",
-  messagingSenderId: "YOUR",
-  appId: "YOUR"
+  apiKey: "AIzaSyCJ0ygC7z_9vyyapVs186XVcNQLnhN2M0U",
+  authDomain: "chess-a5b27.firebaseapp.com",
+  databaseURL: "https://chess-a5b27-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "chess-a5b27",
+  storageBucket: "chess-a5b27.firebasestorage.app",
+  messagingSenderId: "269150638144",
+  appId: "1:269150638144:web:17132bec4fb785b6f30fa5",
+  measurementId: "G-ZHW6MC10NC"
 };
 
 /* ================= НАСТРОЙКИ ================= */
@@ -445,11 +431,10 @@ function applySettings() {
 
 /* ================= ПРОФИЛЬ И РЕЙТИНГ ================= */
 const START_RATING = 500;
-const ELO_K = 60; // K=60 → при равных рейтингах ±30
+const ELO_K = 60;
 let myProfile = null;
 let oppProfile = null;
 let db = null;
-let firebaseAttempted = false;
 
 function loadProfile() {
   try {
@@ -488,12 +473,9 @@ function escapeHtml(s) {
   }[c]));
 }
 
-/* ================= FIREBASE ================= */
+/* ================= FIREBASE ЗАГРУЗКА ================= */
 async function loadFirebase() {
-  if (db) return;
-  if (FIREBASE_CONFIG.apiKey.includes('YOUR')) {
-    throw new Error('Firebase не настроен');
-  }
+  if (db) return db;
   const scripts = [
     'https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js',
     'https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js'
@@ -510,7 +492,7 @@ async function loadFirebase() {
   }
   if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
   db = firebase.database();
-  firebaseAttempted = true;
+  return db;
 }
 function pushMyProfileToFirebase() {
   if (!db) return;
@@ -789,9 +771,11 @@ function easyMove(st) {
 let state, selected, moves, lastMove, gameOver, history, flipped;
 let botLevel = null, playerColor = 'w';
 let onlineMode = false, myColor = 'w';
-let peer = null, conn = null;
 let botThinking = false;
 let ratingApplied = false;
+let currentRoomCode = null;
+let roomRef = null;
+let appliedSeq = 0;
 
 const boardEl = document.getElementById('board');
 const statusEl = document.getElementById('status');
@@ -807,9 +791,9 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 function showHome() {
-  if (peer) { try { peer.destroy(); } catch(e){} peer = null; }
-  if (conn) { try { conn.close(); } catch(e){} conn = null; }
+  if (roomRef) { roomRef.off(); roomRef = null; }
   onlineMode = false; botLevel = null; botThinking = false;
+  currentRoomCode = null;
   document.getElementById('roomInfo').style.display = 'none';
   document.getElementById('createRoomBtn').disabled = false;
   document.getElementById('joinRoomBtn').disabled = false;
@@ -826,7 +810,6 @@ function selectBotColor(c) {
   document.getElementById('colorWhite').classList.toggle('active', c === 'w');
   document.getElementById('colorBlack').classList.toggle('active', c === 'b');
 }
-
 function startBotGame(level) {
   botLevel = level; onlineMode = false;
   reset();
@@ -847,13 +830,13 @@ function makeBotMove() {
     else updateGameOver();
   }, 30);
 }
-
 function reset() {
   state = newState();
   selected = null; moves = []; lastMove = null; gameOver = null;
   history = []; flipped = false; botThinking = false;
   ratingApplied = false;
   oppProfile = null;
+  appliedSeq = 0;
   logEl.innerHTML = '';
   render();
 }
@@ -878,7 +861,7 @@ function playMove(m, fromOpponent = false) {
   logEl.scrollTop = logEl.scrollHeight;
   updateGameOver();
   render();
-  if (onlineMode && !fromOpponent) sendMove(m);
+  if (onlineMode && !fromOpponent) syncRoomState();
   if (onlineMode && gameOver) checkOnlineGameEnd();
   if (botLevel && !gameOver && state.turn === botColor) setTimeout(makeBotMove, 300);
 }
@@ -893,8 +876,8 @@ function statusText() {
   const side = state.turn === 'w' ? 'белых' : 'чёрных';
   const ch = inCheck(state.b, state.turn) ? 'Шах! ' : '';
   if (onlineMode) {
-    const oppName = oppProfile ? oppProfile.name : 'Соперник';
-    return state.turn === myColor ? `${ch}Ваш ход.` : `${ch}Ход ${oppName}...`;
+    if (!oppProfile) return 'Ожидание соперника...';
+    return state.turn === myColor ? `${ch}Ваш ход.` : `${ch}Ход ${oppProfile.name}...`;
   }
   return `${ch}Ход ${side}.`;
 }
@@ -934,8 +917,6 @@ function render() {
   statusEl.textContent = statusText();
   undoBtn.disabled = history.length === 0 || onlineMode;
   undoBtn.style.display = onlineMode ? 'none' : 'block';
-
-  // инфо об игроках в онлайне
   const pi = document.getElementById('playersInfo');
   if (onlineMode) {
     const oppName = oppProfile ? oppProfile.name : '...';
@@ -944,9 +925,7 @@ function render() {
       <span>Вы: <b>${escapeHtml(myProfile.name)}</b> (${myProfile.rating})</span>
       <span>Соперник: <b>${escapeHtml(oppName)}</b> (${oppRating})</span>
     `;
-  } else {
-    pi.innerHTML = '';
-  }
+  } else pi.innerHTML = '';
 }
 
 /* ================= ВЗАИМОДЕЙСТВИЕ ================= */
@@ -1060,108 +1039,129 @@ function rebuildLog() {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-/* ================= ОНЛАЙН (P2P через PeerJS) ================= */
-async function loadPeerJS() {
-  if (window.Peer) return;
-  const urls = [
-    'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
-    'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'
-  ];
-  for (const url of urls) {
-    try {
-      await new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = url;
-        s.onload = resolve;
-        s.onerror = reject;
-        document.head.appendChild(s);
-      });
-      if (window.Peer) return;
-    } catch (e) {}
+/* ================= ОНЛАЙН ЧЕРЕЗ FIREBASE ================= */
+async function ensureFirebase() {
+  try {
+    await loadFirebase();
+    return true;
+  } catch (e) {
+    alert('Не удалось подключиться к базе данных Firebase. Проверьте интернет и настройки.');
+    return false;
   }
-  throw new Error('Не удалось загрузить библиотеку для онлайн-игры.');
 }
 
 async function createOnlineRoom() {
-  try { await loadPeerJS(); }
-  catch (e) { alert(e.message); return; }
-  const code = Math.random().toString(36).substring(2, 8).toLowerCase();
+  if (!await ensureFirebase()) return;
+  const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+  const ref = db.ref('rooms/' + code);
+  const snap = await ref.once('value');
+  if (snap.exists()) { createOnlineRoom(); return; }
+
+  currentRoomCode = code;
   myColor = 'w';
-  peer = new Peer('chessxx-' + code, { debug: 0 });
-  peer.on('open', () => {
-    const info = document.getElementById('roomInfo');
-    info.style.display = 'block';
-    info.innerHTML = `<p>Код комнаты:</p><div class="code">${code.toUpperCase()}</div>
-      <p>Отправьте этот код другу.</p>
-      <p style="color: var(--accent)">Ожидание подключения...</p>`;
-    document.getElementById('createRoomBtn').disabled = true;
-    document.getElementById('joinRoomBtn').disabled = true;
+  await ref.set({
+    status: 'waiting',
+    hostId: myProfile.id,
+    hostName: myProfile.name,
+    hostRating: myProfile.rating,
+    createdAt: Date.now()
   });
-  peer.on('connection', c => {
-    conn = c; onlineMode = true;
-    reset();
-    setupConnection();
-    showScreen('gameScreen');
-    if (c.open) c.send({ type: 'profile', profile: myProfile });
-    else c.on('open', () => c.send({ type: 'profile', profile: myProfile }));
-  });
-  peer.on('error', err => {
-    if (err.type === 'unavailable-id') alert('Код занят, попробуйте ещё раз.');
-    else alert('Ошибка: ' + (err.message || err.type));
+
+  const info = document.getElementById('roomInfo');
+  info.style.display = 'block';
+  info.innerHTML = `<p>Код комнаты:</p><div class="code">${code}</div>
+    <p>Отправьте этот код другу.</p>
+    <p style="color: var(--accent)">Ожидание подключения...</p>`;
+
+  document.getElementById('createRoomBtn').disabled = true;
+  document.getElementById('joinRoomBtn').disabled = true;
+
+  roomRef = ref;
+  roomRef.on('value', snap => {
+    const data = snap.val();
+    if (!data) return;
+    if (data.status === 'playing' && !onlineMode) {
+      onlineMode = true;
+      oppProfile = {
+        id: data.guestId,
+        name: data.guestName,
+        rating: data.guestRating
+      };
+      reset();
+      showScreen('gameScreen');
+      appliedSeq = 0;
+      setupOnlineListener(ref);
+    }
   });
 }
 
 async function joinOnlineRoom() {
-  const input = document.getElementById('roomCodeInput').value.trim().toLowerCase();
-  if (!input || input.length < 4) { alert('Введите код комнаты'); return; }
-  try { await loadPeerJS(); }
-  catch (e) { alert(e.message); return; }
+  if (!await ensureFirebase()) return;
+  const input = document.getElementById('roomCodeInput').value.trim().toUpperCase();
+  if (input.length !== 6) { alert('Введите 6-символьный код комнаты.'); return; }
+
+  const ref = db.ref('rooms/' + input);
+  const snap = await ref.once('value');
+  if (!snap.exists()) { alert('Комната не найдена. Проверьте код.'); return; }
+  const data = snap.val();
+  if (data.status === 'playing') { alert('В этой комнате уже идёт игра.'); return; }
+  if (data.hostId === myProfile.id) { alert('Нельзя войти в свою комнату.'); return; }
+
+  currentRoomCode = input;
   myColor = 'b';
-  peer = new Peer(undefined, { debug: 0 });
-  peer.on('open', () => {
-    conn = peer.connect('chessxx-' + input, { reliable: true });
-    conn.on('open', () => {
-      onlineMode = true;
-      reset();
-      setupConnection();
-      showScreen('gameScreen');
-      conn.send({ type: 'profile', profile: myProfile });
-    });
-    conn.on('error', () => alert('Не удалось подключиться.'));
+  oppProfile = {
+    id: data.hostId,
+    name: data.hostName,
+    rating: data.hostRating
+  };
+
+  const initialState = newState();
+  await ref.update({
+    status: 'playing',
+    guestId: myProfile.id,
+    guestName: myProfile.name,
+    guestRating: myProfile.rating,
+    gameState: initialState,
+    lastMove: null,
+    moveSeq: 0,
+    updatedBy: myProfile.id
   });
-  peer.on('error', err => {
-    if (err.type === 'peer-unavailable') alert('Комната не найдена.');
-    else alert('Ошибка: ' + (err.message || err.type));
+
+  onlineMode = true;
+  reset();
+  state = initialState;
+  appliedSeq = 0;
+  showScreen('gameScreen');
+  roomRef = ref;
+  setupOnlineListener(ref);
+}
+
+function setupOnlineListener(ref) {
+  ref.on('value', snap => {
+    const data = snap.val();
+    if (!data || !data.gameState) return;
+    if (data.updatedBy === myProfile.id) return;
+    if (typeof data.moveSeq !== 'number' || data.moveSeq <= appliedSeq) return;
+    appliedSeq = data.moveSeq;
+    state = data.gameState;
+    lastMove = data.lastMove || null;
+    selected = null; moves = [];
+    updateGameOver();
+    render();
+    if (gameOver) checkOnlineGameEnd();
   });
 }
 
-function setupConnection() {
-  conn.on('data', data => {
-    if (!data || !data.type) return;
-    if (data.type === 'profile') {
-      oppProfile = data.profile;
-      render();
-    } else if (data.type === 'move') {
-      const m = data.move;
-      const legal = genLegal(state);
-      const match = legal.find(x =>
-        x.from.r === m.from.r && x.from.c === m.from.c &&
-        x.to.r === m.to.r && x.to.c === m.to.c &&
-        (x.promo || null) === (m.promo || null)
-      );
-      if (match) playMove(match, true);
-    }
+function syncRoomState() {
+  if (!roomRef || !currentRoomCode) return;
+  appliedSeq = history.length;
+  roomRef.update({
+    gameState: state,
+    lastMove: lastMove,
+    moveSeq: history.length,
+    updatedBy: myProfile.id,
+    gameOver: gameOver || null
   });
-  conn.on('close', () => {
-    if (onlineMode && !gameOver) alert('Соперник отключился');
-    showHome();
-  });
-  conn.on('error', () => {});
-}
-function sendMove(m) {
-  if (conn && conn.open) {
-    conn.send({ type: 'move', move: { from: m.from, to: m.to, promo: m.promo || null } });
-  }
 }
 
 /* ================= РЕЙТИНГ ПОСЛЕ ПАРТИИ ================= */
@@ -1182,7 +1182,7 @@ function checkOnlineGameEnd() {
   myProfile.games = (myProfile.games || 0) + 1;
   saveProfile(myProfile);
   updateProfileUI();
-  try { loadFirebase().then(pushMyProfileToFirebase).catch(() => {}); } catch (e) {}
+  if (db) pushMyProfileToFirebase();
   showResultModal(result, delta, oldR, myProfile.rating);
 }
 function showResultModal(result, delta, oldR, newR) {
@@ -1204,16 +1204,8 @@ async function showLeaderboard() {
   showScreen('leaderboardScreen');
   const list = document.getElementById('leaderboardList');
   list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-dim)">Загрузка...</div>';
-  try {
-    await loadFirebase();
-  } catch (e) {
-    list.innerHTML = `
-      <div style="padding:20px;text-align:center;color:var(--text-dim);line-height:1.8">
-        <p style="font-size:15px">Firebase не настроен — таблица рейтинга недоступна.</p>
-        <p style="font-size:13px">Но рейтинг ваших партий сохраняется локально:</p>
-        <div style="font-size:28px;color:var(--accent);margin:14px 0"><b>${myProfile.rating}</b></div>
-        <p style="font-size:13px">${escapeHtml(myProfile.name)} · ${myProfile.games || 0} партий</p>
-      </div>`;
+  if (!await ensureFirebase()) {
+    list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-dim)">Ошибка подключения.</div>';
     return;
   }
   db.ref('players').orderByChild('rating').limitToLast(100).once('value', snap => {
@@ -1278,10 +1270,9 @@ applySettings();
 myProfile = loadProfile();
 updateProfileUI();
 reset();
-// Тихо пробуем подключить Firebase (для лидерборда)
-loadFirebase().then(() => {
-  // при первом запуске убедимся, что мой профиль есть в базе
-  if ((myProfile.games || 0) > 0) pushMyProfileToFirebase();
+
+ensureFirebase().then(() => {
+  pushMyProfileToFirebase();
 }).catch(() => {});
 </script>
 </body>
