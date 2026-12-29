@@ -15,7 +15,7 @@ body.theme-ocean{--bg:#0a1929;--panel:#132f4c;--border:#1e4976;--text:#e3f2fd;--
 body.theme-forest{--bg:#0f1f15;--panel:#1a3226;--border:#2a4a37;--text:#d9ecdd;--text-dim:#8fb59c;--btn:#2a4a37;--btn-hover:#3d6650;--modal:#1a3226;--accent:#5eb56e}
 .screen{display:none;flex-direction:column;min-height:100vh}
 .screen.active{display:flex}
-#authScreen,#homeScreen,#botMenu,#onlineMenu,#leaderboardScreen{align-items:center;justify-content:center;padding:20px;gap:14px}
+#authScreen,#homeScreen,#botMenu,#onlineMenu,#leaderboardScreen,#adminScreen{align-items:center;justify-content:center;padding:20px;gap:14px}
 .home-content{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:380px;width:100%;text-align:center}
 .home-content h1{font-size:32px;margin:0 0 16px;letter-spacing:1px}
 .home-content h3{margin:12px 0 4px;font-size:14px;color:var(--text-dim);font-weight:500}
@@ -41,12 +41,14 @@ body.theme-forest{--bg:#0f1f15;--panel:#1a3226;--border:#2a4a37;--text:#d9ecdd;-
 .profile-card{background:var(--panel);border-radius:10px;padding:12px;text-align:center;font-size:14px}
 .profile-card strong{color:var(--text)}
 .profile-card .pr{color:var(--accent);font-size:18px;font-weight:700;margin:4px 0}
-#gameScreen header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;flex-wrap:wrap}
+#gameScreen header{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;flex-wrap:wrap}
 #gameScreen header h1{margin:0;font-size:17px}
-#playersInfo{font-size:13px;color:var(--text-dim);display:flex;gap:14px;flex:1;justify-content:center}
+#playersInfo{font-size:13px;color:var(--text-dim);display:flex;gap:14px;flex:1;justify-content:center;flex-wrap:wrap}
 #playersInfo b{color:var(--text)}
-#gameScreen header nav{display:flex;gap:8px;margin-left:auto}
+#gameScreen header nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
 #gameScreen main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:16px;gap:16px;flex-wrap:wrap}
+#clockBar{display:none;background:var(--panel);border-radius:10px;padding:8px 14px;font-size:15px;font-family:ui-monospace,monospace;margin-bottom:4px}
+#clockBar.warn{color:#f87171;background:#3a1818}
 button{background:var(--btn);color:var(--text);border:none;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;transition:background .15s}
 button:hover:not(:disabled){background:var(--btn-hover)}
 button:disabled{opacity:.4;cursor:default}
@@ -77,13 +79,13 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
 #log{height:220px;overflow-y:auto;background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.7;color:var(--text-dim);font-family:ui-monospace,Menlo,Consolas,monospace}
 #log .num{color:var(--text-dim);opacity:.6}
 #undo{width:100%;padding:10px;font-size:14px}
-.lb-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:14px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:14px}
 .lb-row.me{background:var(--accent);color:#fff}
-.lb-rank{font-weight:700;width:28px}
+.lb-rank{font-weight:700;width:24px}
 .lb-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lb-games{color:var(--text-dim);font-size:12px}
-.lb-row.me .lb-games{color:rgba(255,255,255,.8)}
-.lb-rating{font-weight:700;font-family:ui-monospace,monospace;min-width:50px;text-align:right}
+.lb-stats{color:var(--text-dim);font-size:11px;font-family:ui-monospace,monospace}
+.lb-row.me .lb-stats{color:rgba(255,255,255,.8)}
+.lb-rating{font-weight:700;font-family:ui-monospace,monospace;min-width:46px;text-align:right}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .modal.show{display:flex}
 .modal-card{background:var(--modal);color:var(--text);border-radius:14px;padding:22px 24px;max-width:480px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.7)}
@@ -97,6 +99,17 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
 .option-btn .preview{font-size:26px;line-height:1;height:32px;display:flex;align-items:center;justify-content:center}
 .option-btn .swatch{width:32px;height:32px;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
 .promo-btn{background:var(--btn);border-radius:10px;padding:8px 12px;font-size:32px;cursor:pointer;border:none;color:inherit}
+.admin-row{display:flex;flex-direction:column;gap:8px;padding:12px 16px;background:var(--panel);border-radius:10px;font-size:14px;text-align:left}
+.admin-info b{color:var(--text)}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.admin-btn-ban{background:#b91c1c;color:#fff}
+.admin-btn-ban:hover{background:#dc2626}
+.admin-btn-unban{background:#15803d;color:#fff}
+.admin-btn-unban:hover{background:#16a34a}
+.admin-btn-reset{background:#b45309;color:#fff}
+.admin-btn-reset:hover{background:#d97706}
+.banned-tag{color:#f87171;font-weight:700;font-size:12px}
+.admin-stats{font-size:12px;color:var(--text-dim)}
 @media(max-width:720px){#gameScreen main{padding:10px;gap:12px}aside.panel{width:min(90vw,340px)}#log{height:140px}#playersInfo{width:100%;justify-content:flex-start;order:3}}
 </style>
 </head>
@@ -124,6 +137,7 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
     <button class="big-btn primary" onclick="showOnlineMenu()">🌐 Играть онлайн</button>
     <button class="big-btn" onclick="showLeaderboard()">🏆 Таблица рейтинга</button>
     <button class="big-btn" onclick="openSettings()">⚙ Настройки</button>
+    <button class="big-btn" id="adminBtn" style="display:none;background:#7c3aed;color:#fff" onclick="showAdminPanel()">🛡 Админ-панель</button>
     <div class="home-profile"><div class="home-name" id="homeName">—</div><div id="homeRating">Рейтинг: 500</div></div>
     <button class="big-btn" style="margin-top:8px;font-size:14px;padding:10px" onclick="logout()">🚪 Выйти из аккаунта</button>
   </div>
@@ -136,6 +150,12 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
     <div class="toggle-group">
       <button class="toggle-btn active" id="colorWhite" onclick="selectBotColor('w')">♔ Белыми</button>
       <button class="toggle-btn" id="colorBlack" onclick="selectBotColor('b')">♚ Чёрными</button>
+    </div>
+    <h3>Время на партию</h3>
+    <div class="toggle-group">
+      <button class="toggle-btn active" id="timerNone" onclick="selectBotTimer(0)">Без времени</button>
+      <button class="toggle-btn" id="timer5" onclick="selectBotTimer(5)">5 мин</button>
+      <button class="toggle-btn" id="timer10" onclick="selectBotTimer(10)">10 мин</button>
     </div>
     <h3>Сложность</h3>
     <button class="big-btn" onclick="startBotGame('easy')">😊 Лёгкий</button>
@@ -162,9 +182,17 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
 </div>
 
 <div id="leaderboardScreen" class="screen">
-  <div class="home-content" style="max-width:560px">
+  <div class="home-content" style="max-width:600px">
     <h1>🏆 Таблица рейтинга</h1>
     <div id="leaderboardList"></div>
+    <button class="big-btn" onclick="showHome()">← Назад</button>
+  </div>
+</div>
+
+<div id="adminScreen" class="screen">
+  <div class="home-content" style="max-width:820px;width:100%">
+    <h1>🛡 Админ-панель</h1>
+    <div id="adminUsersList" style="display:flex;flex-direction:column;gap:8px;text-align:left;max-height:65vh;overflow-y:auto"></div>
     <button class="big-btn" onclick="showHome()">← Назад</button>
   </div>
 </div>
@@ -174,12 +202,18 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
     <h1>♟</h1>
     <div id="playersInfo"></div>
     <nav>
-      <button onclick="showHome()">☰ Меню</button>
+      <button onclick="toggleFlip()" title="Перевернуть доску">⇅</button>
+      <button onclick="resign()" title="Сдаться">🏳</button>
+      <button id="drawBtn" onclick="offerDraw()" title="Предложить ничью" style="display:none">🤝</button>
+      <button onclick="showHome()">☰</button>
       <button onclick="openSettings()">⚙</button>
     </nav>
   </header>
   <main>
-    <div id="board"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div id="clockBar"><span>⏱ Осталось: </span><b id="clockValue">--:--</b></div>
+      <div id="board"></div>
+    </div>
     <aside class="panel">
       <div id="status">Ход белых.</div>
       <div id="log"></div>
@@ -196,11 +230,21 @@ aside.panel{width:min(90vw,220px);display:flex;flex-direction:column;gap:10px}
 </div>
 
 <div id="resultModal" class="modal">
-  <div class="modal-card" style="text-align:center;max-width:340px">
+  <div class="modal-card" style="text-align:center;max-width:360px">
     <div id="resultEmoji" style="font-size:64px;margin-bottom:8px"></div>
     <h2 id="resultTitle" style="margin:0 0 12px"></h2>
     <p id="resultDelta" style="font-size:20px;color:var(--accent);margin:12px 0 0"></p>
     <button class="close" onclick="closeResultModal()">OK</button>
+  </div>
+</div>
+
+<div id="drawOfferModal" class="modal">
+  <div class="modal-card" style="text-align:center;max-width:340px">
+    <h2>Соперник предлагает ничью</h2>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+      <button style="background:#15803d;color:#fff;padding:12px 20px;font-size:15px" onclick="respondDraw(true)">Принять</button>
+      <button style="background:#b91c1c;color:#fff;padding:12px 20px;font-size:15px" onclick="respondDraw(false)">Отклонить</button>
+    </div>
   </div>
 </div>
 
@@ -249,6 +293,9 @@ const FIREBASE_CONFIG={
   measurementId:"G-ZHW6MC10NC"
 };
 
+const ADMIN_USERNAMES=['syperdak9'];
+const ADMIN_NAME_LOCK={syperdak9:'chipapik'};
+
 const BOARD_SKINS={
   classic:{light:'#f0d9b5',dark:'#b58863'},
   green:{light:'#eeeed2',dark:'#769656'},
@@ -273,23 +320,29 @@ function applySettings(){
 const START_RATING=500, ELO_K=60;
 let myProfile=null, oppProfile=null, db=null;
 let authMode='login';
+let botTimerMinutes=0;
 
+function lockedNameFor(username){
+  return ADMIN_NAME_LOCK[username.toLowerCase()]||null;
+}
 function saveProfile(p){try{localStorage.setItem('chess-profile',JSON.stringify(p));}catch(e){}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function isAdmin(){return !!(myProfile&&myProfile.username&&ADMIN_USERNAMES.includes(myProfile.username.toLowerCase()));}
 function updateProfileUI(){
   if(!myProfile)return;
   document.getElementById('homeName').textContent=myProfile.name+(myProfile.username?' (@'+myProfile.username+')':'');
-  document.getElementById('homeRating').textContent=`Рейтинг: ${myProfile.rating} · ${myProfile.games||0} партий`;
+  document.getElementById('homeRating').textContent=`Рейтинг: ${myProfile.rating} ELO · W/L/D: ${myProfile.wins||0}/${myProfile.losses||0}/${myProfile.draws||0} · ${myProfile.games||0} партий`;
   const opc=document.getElementById('onlineProfileCard');
-  if(opc)opc.innerHTML=`<strong>${escapeHtml(myProfile.name)}</strong><div class="pr">${myProfile.rating}</div><div style="color:var(--text-dim);font-size:12px">${myProfile.games||0} партий</div>`;
+  if(opc)opc.innerHTML=`<strong>${escapeHtml(myProfile.name)}</strong><div class="pr">${myProfile.rating}</div><div style="color:var(--text-dim);font-size:12px">W/L/D: ${myProfile.wins||0}/${myProfile.losses||0}/${myProfile.draws||0}</div>`;
   const ai=document.getElementById('settingsAccountInfo');
-  if(ai)ai.textContent='Логин: '+myProfile.username+' · Рейтинг: '+myProfile.rating;
+  if(ai)ai.textContent='Логин: '+myProfile.username+' · Рейтинг: '+myProfile.rating+' ELO · W/L/D: '+(myProfile.wins||0)+'/'+(myProfile.losses||0)+'/'+(myProfile.draws||0);
+  const ab=document.getElementById('adminBtn');
+  if(ab)ab.style.display=isAdmin()?'flex':'none';
 }
 function eloUpdate(myR,oppR,score){
   const expected=1/(1+Math.pow(10,(oppR-myR)/400));
   return Math.round(ELO_K*(score-expected));
 }
-
 async function hashPassword(str){
   const s=str+'chess_salt_v1';
   if(window.crypto&&crypto.subtle){
@@ -300,7 +353,6 @@ async function hashPassword(str){
   for(let i=0;i<s.length;i++)h=((h<<5)+h)+s.charCodeAt(i);
   return 'fb_'+(h>>>0).toString(16);
 }
-
 async function loadFirebase(){
   if(db)return db;
   const scripts=['https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js'];
@@ -318,15 +370,30 @@ async function loadFirebase(){
 }
 function pushMyProfileToFirebase(){
   if(!db||!myProfile)return;
-  db.ref('players/'+myProfile.id).set({name:myProfile.name,rating:myProfile.rating,games:myProfile.games||0,updated:Date.now()}).catch(()=>{});
+  db.ref('players/'+myProfile.id).set({
+    name:myProfile.name,
+    rating:myProfile.rating,
+    games:myProfile.games||0,
+    wins:myProfile.wins||0,
+    losses:myProfile.losses||0,
+    draws:myProfile.draws||0,
+    updated:Date.now()
+  }).catch(()=>{});
 }
 function updateUserInFirebase(){
   if(!db||!myProfile||!myProfile.username)return;
   db.ref('users/'+myProfile.username).update({
     name:myProfile.name,
     rating:myProfile.rating,
-    games:myProfile.games||0
+    games:myProfile.games||0,
+    wins:myProfile.wins||0,
+    losses:myProfile.losses||0,
+    draws:myProfile.draws||0
   }).catch(()=>{});
+}
+async function ensureFirebase(){
+  try{await loadFirebase();return true;}
+  catch(e){alert('Не удалось подключиться к Firebase.');return false;}
 }
 
 /* ================= АВТОРИЗАЦИЯ ================= */
@@ -342,12 +409,14 @@ function switchAuthTab(mode){
 async function submitAuth(){
   const username=document.getElementById('authUsername').value.trim().toLowerCase();
   const password=document.getElementById('authPassword').value;
-  const displayName=document.getElementById('authDisplayName').value.trim();
+  let displayName=document.getElementById('authDisplayName').value.trim();
   const errEl=document.getElementById('authError');
   errEl.textContent='';
   if(!/^[a-z0-9_]{3,20}$/.test(username)){errEl.textContent='Логин: 3–20 символов, латиница/цифры/подчёркивание.';return;}
   if(password.length<4){errEl.textContent='Пароль минимум 4 символа.';return;}
   if(!await ensureFirebase())return;
+  const lockedName=lockedNameFor(username);
+  if(lockedName)displayName=lockedName;
   try{
     const ref=db.ref('users/'+username);
     const snap=await ref.once('value');
@@ -356,19 +425,38 @@ async function submitAuth(){
       if(snap.exists()){errEl.textContent='Такой логин уже занят.';return;}
       const data={
         username,
-        name:displayName||username,
+        name:lockedName||displayName||username,
         passHash,
         rating:START_RATING,
         games:0,
+        wins:0,
+        losses:0,
+        draws:0,
+        banned:false,
         created:Date.now()
       };
       await ref.set(data);
-      myProfile={id:'u_'+username,username,name:data.name,rating:data.rating,games:data.games};
+      myProfile={id:'u_'+username,username,name:data.name,rating:data.rating,games:0,wins:0,losses:0,draws:0};
     }else{
       if(!snap.exists()){errEl.textContent='Пользователь не найден.';return;}
       const data=snap.val();
+      if(data.banned){errEl.textContent='Ваш аккаунт забанен администратором.';return;}
       if(data.passHash!==passHash){errEl.textContent='Неверный пароль.';return;}
-      myProfile={id:'u_'+username,username,name:data.name||username,rating:data.rating||START_RATING,games:data.games||0};
+      let name=data.name||username;
+      if(lockedName&&name!==lockedName){
+        name=lockedName;
+        await ref.update({name});
+      }
+      myProfile={
+        id:'u_'+username,
+        username,
+        name,
+        rating:data.rating||START_RATING,
+        games:data.games||0,
+        wins:data.wins||0,
+        losses:data.losses||0,
+        draws:data.draws||0
+      };
     }
     localStorage.setItem('chess-auth-username',username);
     saveProfile(myProfile);
@@ -391,9 +479,8 @@ function logout(){
   showScreen('authScreen');
 }
 async function initAuth(){
-  try{
-    await loadFirebase();
-  }catch(e){
+  try{await loadFirebase();}
+  catch(e){
     document.getElementById('authError').textContent='Нет подключения к Firebase. Проверьте интернет.';
     return;
   }
@@ -407,14 +494,182 @@ async function initAuth(){
       return;
     }
     const data=snap.val();
-    myProfile={id:'u_'+saved,username:saved,name:data.name||saved,rating:data.rating||START_RATING,games:data.games||0};
+    if(data.banned){
+      localStorage.removeItem('chess-auth-username');
+      showScreen('authScreen');
+      document.getElementById('authError').textContent='Ваш аккаунт забанен администратором.';
+      return;
+    }
+    const lockedName=lockedNameFor(saved);
+    let name=data.name||saved;
+    if(lockedName&&name!==lockedName){
+      name=lockedName;
+      db.ref('users/'+saved).update({name}).catch(()=>{});
+    }
+    myProfile={
+      id:'u_'+saved,
+      username:saved,
+      name,
+      rating:data.rating||START_RATING,
+      games:data.games||0,
+      wins:data.wins||0,
+      losses:data.losses||0,
+      draws:data.draws||0
+    };
     saveProfile(myProfile);
     pushMyProfileToFirebase();
     updateProfileUI();
     showScreen('homeScreen');
-  }catch(e){
-    showScreen('authScreen');
+  }catch(e){showScreen('authScreen');}
+}
+
+/* ================= АДМИН-ПАНЕЛЬ ================= */
+async function showAdminPanel(){
+  if(!isAdmin())return;
+  showScreen('adminScreen');
+  const list=document.getElementById('adminUsersList');
+  list.innerHTML='<div style="padding:20px;text-align:center;color:var(--text-dim)">Загрузка...</div>';
+  if(!await ensureFirebase())return;
+  const snap=await db.ref('users').once('value');
+  const users=[];
+  snap.forEach(ch=>{
+    const v=ch.val();
+    if(v&&typeof v==='object')users.push({username:ch.key,...v});
+  });
+  users.sort((a,b)=>(b.rating||0)-(a.rating||0));
+  if(!users.length){
+    list.innerHTML='<div style="padding:20px;text-align:center;color:var(--text-dim)">Нет пользователей.</div>';
+    return;
   }
+  list.innerHTML=users.map(u=>`
+    <div class="admin-row">
+      <div class="admin-info">
+        <div><b>${escapeHtml(u.username)}</b>${u.name&&u.name!==u.username?' — '+escapeHtml(u.name):''}${u.banned?' <span class="banned-tag">[ЗАБАНЕН]</span>':''}</div>
+        <div class="admin-stats">ELO: <b>${u.rating||START_RATING}</b> · W/L/D: ${u.wins||0}/${u.losses||0}/${u.draws||0} · Партий: ${u.games||0}</div>
+      </div>
+      <div class="admin-actions">
+        <button onclick="adminAdjustElo('${u.username}',10)">+10</button>
+        <button onclick="adminAdjustElo('${u.username}',50)">+50</button>
+        <button onclick="adminAdjustElo('${u.username}',-10)">-10</button>
+        <button onclick="adminAdjustElo('${u.username}',-50)">-50</button>
+        <button onclick="adminSetElo('${u.username}')">Задать ELO</button>
+        <button class="admin-btn-reset" onclick="adminResetStats('${u.username}')">Сброс</button>
+        ${u.banned
+          ? `<button class="admin-btn-unban" onclick="adminToggleBan('${u.username}',true)">Разбанить</button>`
+          : `<button class="admin-btn-ban" onclick="adminToggleBan('${u.username}',false)">Забанить</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+async function adminAdjustElo(username,delta){
+  if(!isAdmin())return;
+  if(!await ensureFirebase())return;
+  const ref=db.ref('users/'+username);
+  const snap=await ref.once('value');
+  if(!snap.exists())return;
+  const u=snap.val();
+  const newRating=Math.max(0,(u.rating||START_RATING)+delta);
+  await ref.update({rating:newRating});
+  if(!u.banned){
+    await db.ref('players/u_'+username).set({
+      name:u.name||username,
+      rating:newRating,
+      games:u.games||0,
+      wins:u.wins||0,
+      losses:u.losses||0,
+      draws:u.draws||0,
+      updated:Date.now()
+    }).catch(()=>{});
+  }
+  if(myProfile&&myProfile.username===username){
+    myProfile.rating=newRating;
+    saveProfile(myProfile);
+    updateProfileUI();
+  }
+  showAdminPanel();
+}
+async function adminSetElo(username){
+  if(!isAdmin())return;
+  if(!await ensureFirebase())return;
+  const snap=await db.ref('users/'+username).once('value');
+  if(!snap.exists())return;
+  const u=snap.val();
+  const input=prompt('Новое значение ELO для '+username+':',u.rating||START_RATING);
+  if(input===null)return;
+  const newRating=parseInt(input,10);
+  if(isNaN(newRating)){alert('Введите число');return;}
+  await db.ref('users/'+username).update({rating:newRating});
+  if(!u.banned){
+    await db.ref('players/u_'+username).set({
+      name:u.name||username,
+      rating:newRating,
+      games:u.games||0,
+      wins:u.wins||0,
+      losses:u.losses||0,
+      draws:u.draws||0,
+      updated:Date.now()
+    }).catch(()=>{});
+  }
+  if(myProfile&&myProfile.username===username){
+    myProfile.rating=newRating;
+    saveProfile(myProfile);
+    updateProfileUI();
+  }
+  showAdminPanel();
+}
+async function adminToggleBan(username,currentlyBanned){
+  if(!isAdmin())return;
+  if(myProfile&&username===myProfile.username){alert('Нельзя забанить самого себя.');return;}
+  if(!await ensureFirebase())return;
+  const newBanned=!currentlyBanned;
+  const ref=db.ref('users/'+username);
+  const snap=await ref.once('value');
+  if(!snap.exists())return;
+  const u=snap.val();
+  await ref.update({banned:newBanned});
+  if(newBanned){
+    await db.ref('players/u_'+username).remove().catch(()=>{});
+  }else{
+    await db.ref('players/u_'+username).set({
+      name:u.name||username,
+      rating:u.rating||START_RATING,
+      games:u.games||0,
+      wins:u.wins||0,
+      losses:u.losses||0,
+      draws:u.draws||0,
+      updated:Date.now()
+    }).catch(()=>{});
+  }
+  showAdminPanel();
+}
+async function adminResetStats(username){
+  if(!isAdmin())return;
+  if(myProfile&&username===myProfile.username){alert('Нельзя сбросить статистику себе.');return;}
+  if(!confirm('Сбросить статистику и ELO пользователя '+username+' до 500?'))return;
+  if(!await ensureFirebase())return;
+  const ref=db.ref('users/'+username);
+  const snap=await ref.once('value');
+  if(!snap.exists())return;
+  const u=snap.val();
+  await ref.update({rating:START_RATING,games:0,wins:0,losses:0,draws:0});
+  if(!u.banned){
+    await db.ref('players/u_'+username).set({
+      name:u.name||username,
+      rating:START_RATING,
+      games:0,
+      wins:0,
+      losses:0,
+      draws:0,
+      updated:Date.now()
+    }).catch(()=>{});
+  }
+  if(myProfile&&myProfile.username===username){
+    myProfile.rating=START_RATING;
+    myProfile.games=0;myProfile.wins=0;myProfile.losses=0;myProfile.draws=0;
+    saveProfile(myProfile);
+    updateProfileUI();
+  }
+  showAdminPanel();
 }
 
 /* ================= ШАХМАТЫ ================= */
@@ -616,9 +871,10 @@ function easyMove(st){
 }
 
 /* ================= СОСТОЯНИЕ ================= */
-let state,selected,moves,lastMove,gameOver,history,flipped;
+let state,selected,moves,lastMove,gameOver,gameWinner,history,flipped;
 let botLevel=null,playerColor='w',onlineMode=false,myColor='w',botThinking=false;
 let ratingApplied=false,currentRoomCode=null,roomRef=null,onlinePlies=0;
+let drawOfferPending=null;
 
 const boardEl=document.getElementById('board');
 const statusEl=document.getElementById('status');
@@ -628,6 +884,52 @@ const promoModal=document.getElementById('promoModal');
 const promoOptions=document.getElementById('promoOptions');
 const settingsModal=document.getElementById('settingsModal');
 
+/* ================= ТАЙМЕР (бот) ================= */
+let clock={enabled:false,base:0,remaining:0,updatedAt:0,running:false};
+function initClock(minutes){
+  clock.enabled=minutes>0;
+  clock.base=minutes*60000;
+  clock.remaining=clock.base;
+  clock.updatedAt=Date.now();
+  clock.running=clock.enabled;
+  updateClockUI();
+}
+function updateClockUI(){
+  const bar=document.getElementById('clockBar');
+  const val=document.getElementById('clockValue');
+  if(!clock.enabled||!clock.running){bar.style.display='none';return;}
+  bar.style.display='block';
+  if(gameOver){bar.classList.remove('warn');val.textContent='—';return;}
+  let remaining=clock.remaining;
+  if(state.turn===playerColor)remaining=Math.max(0,clock.remaining-(Date.now()-clock.updatedAt));
+  const sec=Math.floor(remaining/1000);
+  const mm=String(Math.floor(sec/60)).padStart(2,'0');
+  const ss=String(sec%60).padStart(2,'0');
+  val.textContent=mm+':'+ss;
+  bar.classList.toggle('warn',remaining<=30000);
+}
+function clockTick(){
+  if(!clock.enabled||!clock.running||gameOver)return;
+  if(botLevel&&state.turn!==playerColor){updateClockUI();return;}
+  const elapsed=Date.now()-clock.updatedAt;
+  const remaining=clock.remaining-elapsed;
+  if(remaining<=0){
+    handleTimeout(playerColor);
+    return;
+  }
+  updateClockUI();
+}
+setInterval(clockTick,250);
+function stopClockOnMove(moverColor){
+  if(!clock.enabled)return;
+  if(moverColor===playerColor){
+    const elapsed=Date.now()-clock.updatedAt;
+    clock.remaining=Math.max(0,clock.remaining-elapsed);
+  }
+  clock.updatedAt=Date.now();
+}
+
+/* ================= ЭКРАНЫ ================= */
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -635,6 +937,8 @@ function showScreen(id){
 function showHome(){
   if(roomRef){roomRef.off();roomRef=null;}
   onlineMode=false;botLevel=null;botThinking=false;currentRoomCode=null;onlinePlies=0;
+  clock.running=false;clock.enabled=false;
+  drawOfferPending=null;
   document.getElementById('roomInfo').style.display='none';
   document.getElementById('createRoomBtn').disabled=false;
   document.getElementById('joinRoomBtn').disabled=false;
@@ -650,10 +954,17 @@ function selectBotColor(c){
   document.getElementById('colorWhite').classList.toggle('active',c==='w');
   document.getElementById('colorBlack').classList.toggle('active',c==='b');
 }
+function selectBotTimer(min){
+  botTimerMinutes=min;
+  document.getElementById('timerNone').classList.toggle('active',min===0);
+  document.getElementById('timer5').classList.toggle('active',min===5);
+  document.getElementById('timer10').classList.toggle('active',min===10);
+}
 function startBotGame(level){
   botLevel=level;onlineMode=false;
   reset();
   flipped=(playerColor==='b');
+  initClock(botTimerMinutes);
   showScreen('gameScreen');
   if(state.turn===botColor)setTimeout(makeBotMove,500);
 }
@@ -671,7 +982,7 @@ function makeBotMove(){
 }
 function reset(){
   state=newState();
-  selected=null;moves=[];lastMove=null;gameOver=null;
+  selected=null;moves=[];lastMove=null;gameOver=null;gameWinner=null;
   history=[];botThinking=false;ratingApplied=false;oppProfile=null;onlinePlies=0;
   logEl.innerHTML='';
   render();
@@ -695,6 +1006,7 @@ function playMove(m,fromOpponent=false){
   state=makeMove(state,m);
   lastMove=m;selected=null;moves=[];
   appendLog(m,mover);
+  stopClockOnMove(mover);
   updateGameOver();
   render();
   if(onlineMode&&!fromOpponent)syncRoomState();
@@ -703,12 +1015,44 @@ function playMove(m,fromOpponent=false){
 }
 function updateGameOver(){
   const legal=genLegal(state);
-  if(!legal.length)gameOver=inCheck(state.b,state.turn)?'mate':'stalemate';
-  else gameOver=null;
+  if(!legal.length){
+    gameOver=inCheck(state.b,state.turn)?'mate':'stalemate';
+    if(gameOver==='mate')gameWinner=state.turn==='w'?'b':'w';
+    else gameWinner=null;
+    if(botLevel&&!ratingApplied)handleBotGameEnd();
+  }else gameOver=null;
+}
+function handleBotGameEnd(){
+  if(!myProfile||ratingApplied)return;
+  ratingApplied=true;
+  let result='draw';
+  if(gameWinner){
+    result=gameWinner===playerColor?'win':'loss';
+  }
+  myProfile.games=(myProfile.games||0)+1;
+  if(result==='win')myProfile.wins=(myProfile.wins||0)+1;
+  else if(result==='loss')myProfile.losses=(myProfile.losses||0)+1;
+  else myProfile.draws=(myProfile.draws||0)+1;
+  saveProfile(myProfile);
+  updateProfileUI();
+  pushMyProfileToFirebase();
+  updateUserInFirebase();
+  showResultModal(result,0,myProfile.rating,myProfile.rating,true);
+}
+function handleTimeout(loserColor){
+  if(gameOver)return;
+  clock.running=false;
+  gameOver='timeout';
+  gameWinner=loserColor==='w'?'b':'w';
+  if(botLevel&&!ratingApplied)handleBotGameEnd();
+  render();
 }
 function statusText(){
-  if(gameOver==='mate')return `Мат! Победили ${state.turn==='w'?'чёрные':'белые'}. 🏆`;
+  if(gameOver==='mate')return `Мат! Победили ${gameWinner==='w'?'белые':'чёрные'}. 🏆`;
   if(gameOver==='stalemate')return 'Пат — ничья.';
+  if(gameOver==='resign')return `Соперник сдался. Победили ${gameWinner==='w'?'белые':'чёрные'}.`;
+  if(gameOver==='timeout')return `Время вышло. Победили ${gameWinner==='w'?'белые':'чёрные'}.`;
+  if(gameOver==='draw')return 'Ничья по договорённости.';
   const side=state.turn==='w'?'белых':'чёрных';
   const ch=inCheck(state.b,state.turn)?'Шах! ':'';
   if(onlineMode){
@@ -743,15 +1087,20 @@ function render(){
     boardEl.appendChild(sq);
   }
   statusEl.textContent=statusText();
-  undoBtn.disabled=history.length===0||onlineMode;
+  undoBtn.disabled=history.length===0||onlineMode||!!clock.enabled;
   undoBtn.style.display=onlineMode?'none':'block';
   const pi=document.getElementById('playersInfo');
   if(onlineMode&&myProfile){
     const oppName=oppProfile?oppProfile.name:'...',oppR=oppProfile?oppProfile.rating:'...';
     pi.innerHTML=`<span>Вы: <b>${escapeHtml(myProfile.name)}</b> (${myProfile.rating})</span><span>Соперник: <b>${escapeHtml(oppName)}</b> (${oppR})</span>`;
-  }else pi.innerHTML='';
+    document.getElementById('drawBtn').style.display='inline-block';
+  }else{
+    pi.innerHTML='';
+    document.getElementById('drawBtn').style.display='none';
+  }
 }
 
+/* ================= ВЗАИМОДЕЙСТВИЕ ================= */
 let drag=null;
 function canMove(){
   if(gameOver)return false;
@@ -827,9 +1176,55 @@ function askPromotion(promos){
   }
   promoModal.classList.add('show');
 }
+function toggleFlip(){flipped=!flipped;render();}
+
+function resign(){
+  if(gameOver)return;
+  if(!confirm('Сдаться?'))return;
+  if(onlineMode){
+    if(!roomRef)return;
+    const winner=myColor==='w'?'b':'w';
+    roomRef.update({
+      gameOver:'resign',
+      gameWinner:winner,
+      resignedBy:myProfile.id,
+      updatedBy:myProfile.id
+    });
+  }else{
+    gameOver='resign';
+    gameWinner=playerColor==='w'?'b':'w';
+    if(botLevel&&!ratingApplied)handleBotGameEnd();
+    render();
+  }
+}
+function offerDraw(){
+  if(!onlineMode||gameOver||!roomRef)return;
+  roomRef.update({
+    drawOffer:{by:myProfile.id,at:Date.now()},
+    updatedBy:myProfile.id
+  });
+  alert('Предложение ничьей отправлено');
+}
+function respondDraw(accept){
+  document.getElementById('drawOfferModal').classList.remove('show');
+  if(!roomRef||!onlineMode)return;
+  if(accept){
+    roomRef.update({
+      gameOver:'draw',
+      gameWinner:null,
+      drawOffer:null,
+      updatedBy:myProfile.id
+    });
+  }else{
+    roomRef.update({
+      drawOffer:null,
+      updatedBy:myProfile.id
+    });
+  }
+}
 
 undoBtn.onclick=()=>{
-  if(onlineMode||!history.length)return;
+  if(onlineMode||!history.length||clock.enabled)return;
   if(botLevel){
     while(history.length&&state.turn!==playerColor)state=history.pop().state;
     if(history.length)state=history.pop().state;
@@ -848,10 +1243,6 @@ function rebuildLog(){
 }
 
 /* ================= ОНЛАЙН ЧЕРЕЗ FIREBASE ================= */
-async function ensureFirebase(){
-  try{await loadFirebase();return true;}
-  catch(e){alert('Не удалось подключиться к Firebase.');return false;}
-}
 async function createOnlineRoom(){
   if(!await ensureFirebase())return;
   const code=Math.random().toString(36).substring(2,8).toUpperCase();
@@ -886,6 +1277,16 @@ async function createOnlineRoom(){
       showScreen('gameScreen');
     }else if(onlineMode&&d.updatedBy&&d.updatedBy!==myProfile.id&&typeof d.moveSeq==='number'&&d.moveSeq>onlinePlies){
       applyRemoteState(d);
+    }
+    if(onlineMode&&d.gameOver&&!ratingApplied){
+      handleRemoteGameOver(d);
+    }
+    if(onlineMode&&d.drawOffer&&d.drawOffer.by!==myProfile.id&&!gameOver){
+      document.getElementById('drawOfferModal').classList.add('show');
+      drawOfferPending=d.drawOffer;
+    }else if(onlineMode&&!d.drawOffer){
+      document.getElementById('drawOfferModal').classList.remove('show');
+      drawOfferPending=null;
     }
   });
 }
@@ -922,9 +1323,19 @@ async function joinOnlineRoom(){
   roomRef=ref;
   roomRef.on('value',snap=>{
     const data=snap.val();
-    if(!data||!data.state||!data.updatedBy)return;
+    if(!data||!data.updatedBy)return;
     if(data.updatedBy===myProfile.id)return;
-    if(typeof data.moveSeq==='number'&&data.moveSeq>onlinePlies)applyRemoteState(data);
+    if(data.state&&typeof data.moveSeq==='number'&&data.moveSeq>onlinePlies){
+      applyRemoteState(data);
+    }
+    if(data.gameOver&&!ratingApplied)handleRemoteGameOver(data);
+    if(data.drawOffer&&data.drawOffer.by!==myProfile.id&&!gameOver){
+      document.getElementById('drawOfferModal').classList.add('show');
+      drawOfferPending=data.drawOffer;
+    }else if(!data.drawOffer){
+      document.getElementById('drawOfferModal').classList.remove('show');
+      drawOfferPending=null;
+    }
   });
 }
 function applyRemoteState(d){
@@ -936,7 +1347,36 @@ function applyRemoteState(d){
   if(lastMove)appendLog(lastMove,mover);
   updateGameOver();
   render();
-  if(gameOver)checkOnlineGameEnd();
+}
+function handleRemoteGameOver(d){
+  if(ratingApplied)return;
+  gameOver=d.gameOver;
+  gameWinner=d.gameWinner||null;
+  ratingApplied=true;
+  let result='draw';
+  if(gameWinner){
+    result=gameWinner===myColor?'win':'loss';
+  }
+  if(d.gameOver==='mate'||d.gameOver==='resign'||d.gameOver==='timeout'){
+    // use gameWinner
+  }
+  let delta=0,oldR=myProfile.rating;
+  if(result==='win'||result==='loss'){
+    const oppR=oppProfile?oppProfile.rating:myProfile.rating;
+    const score=result==='win'?1:0;
+    delta=eloUpdate(myProfile.rating,oppR,score);
+    myProfile.rating+=delta;
+  }
+  myProfile.games=(myProfile.games||0)+1;
+  if(result==='win')myProfile.wins=(myProfile.wins||0)+1;
+  else if(result==='loss')myProfile.losses=(myProfile.losses||0)+1;
+  else myProfile.draws=(myProfile.draws||0)+1;
+  saveProfile(myProfile);
+  updateProfileUI();
+  pushMyProfileToFirebase();
+  updateUserInFirebase();
+  render();
+  showResultModal(result,delta,oldR,myProfile.rating,false);
 }
 function syncRoomState(){
   if(!roomRef||!currentRoomCode)return;
@@ -945,35 +1385,26 @@ function syncRoomState(){
     state:serializeState(state),
     lastMove,
     moveSeq:onlinePlies,
-    updatedBy:myProfile.id,
-    gameOver:gameOver||null
+    updatedBy:myProfile.id
   });
 }
-
 function checkOnlineGameEnd(){
   if(!onlineMode||ratingApplied||!gameOver)return;
-  ratingApplied=true;
-  let result;
-  if(gameOver==='stalemate')result='draw';
-  else{
-    const winnerColor=state.turn==='w'?'b':'w';
-    result=winnerColor===myColor?'win':'loss';
+  // Determine winner from local game over reason
+  let winner=null;
+  if(gameOver==='mate')winner=state.turn==='w'?'b':'w';
+  if(roomRef){
+    roomRef.update({gameOver,gameWinner:winner,updatedBy:myProfile.id});
   }
-  const score=result==='win'?1:result==='loss'?0:.5;
-  const oppR=oppProfile?oppProfile.rating:myProfile.rating;
-  const delta=eloUpdate(myProfile.rating,oppR,score);
-  const oldR=myProfile.rating;
-  myProfile.rating+=delta;
-  myProfile.games=(myProfile.games||0)+1;
-  saveProfile(myProfile);updateProfileUI();
-  pushMyProfileToFirebase();
-  updateUserInFirebase();
-  showResultModal(result,delta,oldR,myProfile.rating);
 }
-function showResultModal(result,delta,oldR,newR){
+function showResultModal(result,delta,oldR,newR,isBot){
   document.getElementById('resultEmoji').textContent=result==='win'?'🏆':result==='loss'?'😢':'🤝';
   document.getElementById('resultTitle').textContent=result==='win'?'Вы выиграли!':result==='loss'?'Вы проиграли':'Ничья';
-  document.getElementById('resultDelta').innerHTML=`${delta>0?'+':''}${delta} → <b>${newR}</b> <span style="color:var(--text-dim);font-size:14px">(было ${oldR})</span>`;
+  if(isBot){
+    document.getElementById('resultDelta').innerHTML='<span style="color:var(--text-dim);font-size:14px">Партия с ботом</span>';
+  }else{
+    document.getElementById('resultDelta').innerHTML=`${delta>0?'+':''}${delta} → <b>${newR}</b> <span style="color:var(--text-dim);font-size:14px">(было ${oldR})</span>`;
+  }
   document.getElementById('resultModal').classList.add('show');
 }
 function closeResultModal(){document.getElementById('resultModal').classList.remove('show');}
@@ -989,7 +1420,14 @@ async function showLeaderboard(){
     snap.forEach(ch=>{const v=ch.val();if(v&&v.name&&typeof v.rating==='number')players.push({id:ch.key,...v});});
     players.reverse();
     if(!players.length){list.innerHTML='<div style="padding:20px;text-align:center;color:var(--text-dim)">Пока никто не играл.</div>';return;}
-    list.innerHTML=players.map((p,i)=>`<div class="lb-row ${myProfile&&p.id===myProfile.id?'me':''}"><span class="lb-rank">${i+1}</span><span class="lb-name">${escapeHtml(p.name)}</span><span class="lb-games">${p.games||0} игр</span><span class="lb-rating">${p.rating}</span></div>`).join('');
+    list.innerHTML=players.map((p,i)=>`
+      <div class="lb-row ${myProfile&&p.id===myProfile.id?'me':''}">
+        <span class="lb-rank">${i+1}</span>
+        <span class="lb-name">${escapeHtml(p.name)}</span>
+        <span class="lb-stats">${p.wins||0}/${p.losses||0}/${p.draws||0}</span>
+        <span class="lb-rating">${p.rating}</span>
+      </div>
+    `).join('');
   });
 }
 
@@ -1001,6 +1439,7 @@ function openSettings(){
   settingsModal.querySelectorAll('[data-board]').forEach(b=>b.classList.toggle('active',b.dataset.board===settings.boardSkin));
   settingsModal.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===settings.theme));
   document.getElementById('nameInput').value=myProfile.name;
+  document.getElementById('nameInput').disabled=!!lockedNameFor(myProfile.username||'');
   updateProfileUI();
 }
 function closeSettings(){settingsModal.classList.remove('show');}
@@ -1010,7 +1449,13 @@ settingsModal.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{setting
 settingsModal.addEventListener('click',e=>{if(e.target===settingsModal)closeSettings();});
 document.getElementById('nameInput').addEventListener('change',e=>{
   if(!myProfile)return;
-  myProfile.name=e.target.value.trim()||myProfile.username;
+  const lockedName=lockedNameFor(myProfile.username||'');
+  if(lockedName){
+    myProfile.name=lockedName;
+    e.target.value=lockedName;
+  }else{
+    myProfile.name=e.target.value.trim()||myProfile.username;
+  }
   saveProfile(myProfile);updateProfileUI();
   pushMyProfileToFirebase();
   updateUserInFirebase();
