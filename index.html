@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Шахматы</title>
 <style>
-:root{--cell:min(18vw,14vh,130px);--sb:240px}
+:root{--cell:min(11vw,8.5vh,92px);--sb:240px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);transition:background .25s,color .25s;min-height:100vh;overflow-x:hidden}
@@ -41,7 +41,6 @@ body.wallpaper-stars{background:#050816;background-image:radial-gradient(2px 2px
 .join-row input{letter-spacing:2px;text-transform:uppercase;text-align:center;font-family:ui-monospace,monospace}
 .join-row input:focus,.auth-input:focus{outline:2px solid var(--accent)}
 .join-row button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}
-/* APP LAYOUT */
 .app{display:flex;min-height:100vh}
 .sidebar{width:var(--sb);background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px 12px;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .logo{font-size:20px;font-weight:800;letter-spacing:.5px;padding:4px 8px 12px;border-bottom:1px solid var(--border);margin-bottom:8px}
@@ -98,19 +97,16 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 #log{height:220px;overflow-y:auto;background:var(--panel);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.7;color:var(--text-dim);font-family:ui-monospace,Menlo,Consolas,monospace}
 #log .num{color:var(--text-dim);opacity:.6}
 #undo{width:100%;padding:10px;font-size:14px}
-/* CARDS & GRIDS */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:transform .1s,border-color .15s;text-align:left}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card .ico{font-size:32px;margin-bottom:6px;display:block}
 .card .ttl{font-weight:700;font-size:16px;margin-bottom:4px}
 .card .sub{color:var(--text-dim);font-size:13px}
-/* CROWN */
 .crown-box{background:linear-gradient(135deg,rgba(251,191,36,.15),rgba(251,191,36,.05));border:1px solid rgba(251,191,36,.4);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px}
 .crown-box .crown{font-size:52px;line-height:1;filter:drop-shadow(0 4px 12px rgba(251,191,36,.6))}
 .crown-box .crown-name{font-size:20px;font-weight:800;margin-top:6px;letter-spacing:.5px}
 .crown-box .crown-rating{color:var(--accent);font-weight:700;font-size:14px;margin-top:2px}
-/* LEADERBOARD */
 .lb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:14px;border:1px solid var(--border)}
 .lb-row.me{background:var(--accent);color:#fff;border-color:transparent}
 .lb-rank{font-weight:800;width:26px}
@@ -122,7 +118,6 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 .title-GM{background:#fbbf24;color:#000}
 .title-KGM{background:#cbd5e1;color:#000}
 .title-KMS{background:#cd7f32;color:#fff}
-/* MODALS */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .modal.show{display:flex}
 .modal-card{background:var(--modal);color:var(--text);border-radius:16px;padding:22px 24px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.8);border:1px solid var(--border)}
@@ -136,7 +131,6 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 .option-btn .preview{font-size:26px;line-height:1;height:32px;display:flex;align-items:center;justify-content:center}
 .option-btn .swatch{width:32px;height:32px;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
 .promo-btn{background:var(--btn);border-radius:10px;padding:8px 12px;font-size:36px;cursor:pointer;border:none;color:inherit}
-/* ADMIN */
 .admin-row{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--panel);border-radius:10px;font-size:14px;text-align:left;border:1px solid var(--border);margin-bottom:8px}
 .admin-info b{color:var(--text)}
 .admin-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -150,7 +144,6 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 .admin-section-title{font-size:12px;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.6px;text-align:left;margin:12px 0 6px}
 .open-room-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:13px;border:1px solid var(--border)}
 .open-room-row .code{font-family:ui-monospace,monospace;font-weight:700;color:var(--accent)}
-/* TOURNAMENT */
 .t-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:13px;border:1px solid var(--border);flex-wrap:wrap}
 .t-row .t-name{font-weight:700;flex:1}
 .t-type{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--btn);color:var(--text-dim)}
@@ -159,7 +152,7 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 .bracket-round{margin-bottom:10px}
 .bracket-round h4{margin:4px 0;font-size:12px;color:var(--text-dim);text-transform:uppercase}
 @media(max-width:900px){:root{--sb:70px}.sidebar nav button{font-size:0;padding:12px;justify-content:center;gap:0}.sidebar nav button::first-letter{font-size:20px}.logo{font-size:0;text-align:center}.logo::first-letter{font-size:22px}.sidebar-profile .nm,.sidebar-profile .rt{display:none}.sidebar-profile button{font-size:0}.sidebar-profile button::first-letter{font-size:14px}}
-@media(max-width:760px){:root{--cell:min(12vw,10vh,86px)}.content{padding:10px}#gameScreen main{padding:6px;gap:10px}aside.panel{width:min(92vw,360px)}#log{height:150px}#playersInfo{width:100%;justify-content:flex-start;order:3}}
+@media(max-width:760px){:root{--cell:min(9vw,7vh,64px)}.content{padding:10px}#gameScreen main{padding:6px;gap:10px}aside.panel{width:min(92vw,360px)}#log{height:150px}#playersInfo{width:100%;justify-content:flex-start;order:3}}
 </style>
 </head>
 <body class="theme-dark">
@@ -401,7 +394,7 @@ const START_RATING=500, ELO_K=60;
 let myProfile=null, oppProfile=null, db=null, authMode='login', botTimerMinutes=0;
 let allTournaments=[], currentRoomTournamentId=null, roomsInterval=null;
 let mmRef=null, mmListener=null;
-let tournamentListener=null;
+let currentRoomRound=null;
 
 function lockedNameFor(u){return ADMIN_NAME_LOCK[(u||'').toLowerCase()]||null;}
 function saveProfile(p){try{localStorage.setItem('chess-profile',JSON.stringify(p));}catch(e){}}
@@ -482,7 +475,6 @@ async function initAuth(){
 
 /* UI */
 function showScreen(id){
-  if(id==='onlineMenu'&&mmRef){}
   document.querySelectorAll('#app .screen').forEach(s=>s.classList.remove('active'));
   const el=document.getElementById(id);if(el)el.classList.add('active');
   const app=document.getElementById('app');
@@ -525,7 +517,7 @@ async function showAdminPanel(){
     const ps=t.participants?Object.keys(t.participants):[];
     const status=t.active?'<span style="color:#4ade80">● Активен</span>':'<span style="color:#666">● Завершён</span>';
     const typeStr=t.type==='playoff'?`Плей-офф (${t.size||8})`:`Швейцарка (${t.rounds||3} раундов)`;
-    return `<div class="admin-row"><div><b>${escapeHtml(t.name)}</b> ${status}</div><div class="admin-stats">${typeStr} · 🥇 ${t.prizes?.[1]||0} · 🥈 ${t.prizes?.[2]||0} · 🥉 ${t.prizes?.[3]||0} ELO · Участников: ${ps.length}</div><div class="admin-actions">${t.active?`<button class="admin-btn-unban" onclick="adminStartTournament('${t.id}')">▶ Запустить раунд</button>`:''}<button class="admin-btn-reset" onclick="adminAdvanceTournament('${t.id}')">⏭ След. раунд</button><button class="admin-btn-delete" onclick="adminDeleteTournament('${t.id}')">🗑 Удалить</button></div></div>`;
+    return `<div class="admin-row"><div><b>${escapeHtml(t.name)}</b> ${status}</div><div class="admin-stats">${typeStr} · 🥇 ${t.prizes?.[1]||0} · 🥈 ${t.prizes?.[2]||0} · 🥉 ${t.prizes?.[3]||0} ELO · Участников: ${ps.length}</div><div class="admin-actions">${!t.started&&t.active?`<button class="admin-btn-unban" onclick="adminStartTournament('${t.id}')">▶ Запустить</button>`:''}${t.started&&t.active?`<button class="admin-btn-reset" onclick="adminAdvanceTournament('${t.id}')">⏭ След. раунд</button>`:''}<button class="admin-btn-delete" onclick="adminDeleteTournament('${t.id}')">🗑 Удалить</button></div></div>`;
   }).join('')||'<div style="padding:10px;color:var(--text-dim);font-size:13px">Турниров нет</div>';
   const snap=await db.ref('users').once('value');const users=[];
   snap.forEach(ch=>{const v=ch.val();if(v&&typeof v==='object')users.push({username:ch.key,...v});});
@@ -560,7 +552,7 @@ async function adminResetSeason(){
   alert('Сезон завершён. Мягко сброшено: '+cnt);showAdminPanel();
 }
 
-/* CHESS (без изменений) */
+/* CHESS */
 const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const FILES='abcdefgh';
 const inB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
@@ -692,8 +684,7 @@ async function joinOnlineRoom(codeArg){
   if(!snap.exists()){alert('Комната не найдена.');return;}
   const d=snap.val();
   if(d.status==='playing'){alert('Игра уже идёт.');return;}
-  if(d.host&&d.host.id===myProfile.id){alert('Нельзя войти в свою комнату.');return;}
-  currentRoomCode=input;myColor='b';flipped=true;currentRoomTournamentId=d.tournamentId||null;onlineMode=true;
+  currentRoomCode=input;myColor='b';flipped=true;currentRoomTournamentId=d.tournamentId||null;currentRoomRound=d.round||1;onlineMode=true;
   reset();oppProfile=d.host;flipped=true;const initialState=newState();state=initialState;onlinePlies=0;render();showScreen('gameScreen');
   await ref.update({status:'playing',guest:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating,title:myProfile.title},state:serializeState(initialState),lastMove:null,moveSeq:0,updatedBy:myProfile.id});
   roomRef=ref;roomRef.on('value',snap=>{const data=snap.val();if(!data||!data.updatedBy)return;if(data.updatedBy===myProfile.id)return;if(data.state&&typeof data.moveSeq==='number'&&data.moveSeq>onlinePlies)applyRemoteState(data);if(data.gameOver&&!ratingApplied)handleRemoteGameOver(data);if(data.drawOffer&&data.drawOffer.by!==myProfile.id&&!gameOver)document.getElementById('drawOfferModal').classList.add('show');else if(!data.drawOffer)document.getElementById('drawOfferModal').classList.remove('show');});
@@ -731,7 +722,7 @@ async function findGame(){
       return;
     }
     if(list.length>=2&&list[0].key===myProfile.username){
-      const second=list.find(x=>x.key!==myProfile.username&&Math.abs((x.rating||500)-myProfile.rating)<=500)||list[1];
+      const second=list.find(x=>x.key!==myProfile.username)||list[1];
       const code=Math.random().toString(36).substring(2,8).toUpperCase();
       const rref=db.ref('rooms/'+code);
       const rs=await rref.once('value');
@@ -785,7 +776,6 @@ async function showTournaments(){
       if(!t.started){
         actions=joined?`<div class="admin-actions"><button onclick="leaveTournament('${t.id}')">Покинуть</button></div>`:`<div class="admin-actions"><button style="background:var(--accent);color:#fff" onclick="joinTournament('${t.id}')">Участвовать</button></div>`;
       }else{
-        // ищем мою текущую партию
         let myPair=null;
         if(t.type==='swiss'&&t.roundsData&&t.roundsData[t.currentRound]){
           const pr=t.roundsData[t.currentRound].pairings||[];
@@ -830,7 +820,6 @@ async function adminStartTournament(id){
 }
 async function formSwissRound(id,round,ps){
   const players=[...ps];
-  // сортировка по очкам
   const snap=await db.ref('tournaments/'+id+'/participants').once('value');
   const pts={};snap.forEach(ch=>{const v=ch.val();pts[ch.key]=(v.points||0);});
   players.sort((a,b)=>(pts[b]||0)-(pts[a]||0));
@@ -844,7 +833,6 @@ async function formSwissRound(id,round,ps){
   await db.ref(`tournaments/${id}/roundsData/${round}`).set({pairings});
 }
 async function formPlayoffRound(id,round,ps,size){
-  // перемешиваем
   const players=[...ps].sort(()=>Math.random()-0.5).slice(0,size);
   const pairings=[];
   for(let i=0;i<players.length;i+=2){
@@ -872,20 +860,19 @@ async function adminAdvanceTournament(id){
   else pairs=(t.bracket&&t.bracket[round])||[];
   const unfinished=pairs.filter(p=>p.b&&p.winner===null);
   if(unfinished.length){alert('Не все партии раунда завершены');return;}
-  // начисляем очки
   const pref=db.ref('tournaments/'+id+'/participants');
   const psnap=await pref.once('value');
   const updates={};
   pairs.forEach(p=>{
     if(p.bye)return;
     const a=p.a,b=p.b;
-    if(p.winner===a){updates[a]=(updates[a]||0)+1;updates[b]=updates[b]||0;}
-    else if(p.winner===b){updates[b]=(updates[b]||0)+1;updates[a]=updates[a]||0;}
+    if(p.winner===a){updates[a]=(updates[a]||0)+1;}
+    else if(p.winner===b){updates[b]=(updates[b]||0)+1;}
     else {updates[a]=(updates[a]||0)+0.5;updates[b]=(updates[b]||0)+0.5;}
   });
   for(const [u,add] of Object.entries(updates)){
     const cur=(psnap.val()[u]&&psnap.val()[u].points)||0;
-    await db.ref(`tournaments/${id}/participants/${u}`).update({points:cur+add,wins:(psnap.val()[u].wins||0),losses:(psnap.val()[u].losses||0),draws:(psnap.val()[u].draws||0)}).catch(()=>{});
+    await db.ref(`tournaments/${id}/participants/${u}`).update({points:cur+add}).catch(()=>{});
   }
   if(t.type==='swiss'){
     if(round>=t.rounds){await finishTournament(id);return;}
@@ -894,7 +881,6 @@ async function adminAdvanceTournament(id){
     await formSwissRound(id,round+1,ps);
     alert('Раунд '+(round+1)+' сформирован');
   }else{
-    // playoff
     const winners=[];
     pairs.forEach(p=>{if(p.winner)winners.push(p.winner);});
     if(winners.length===1){await finishTournament(id);return;}
@@ -921,11 +907,9 @@ async function finishTournament(id){
   alert('Турнир завершён.');
   showAdminPanel();
 }
-async function adminEndTournament(id){await adminAdvanceTournament(id);}
 async function adminDeleteTournament(id){if(!isAdmin()||!await ensureFirebase())return;if(!confirm('Удалить турнир?'))return;await db.ref('tournaments/'+id).remove();showAdminPanel();}
 async function updateTournamentStandings(result){
   if(!currentRoomTournamentId||!myProfile||!db)return;
-  // при завершении партии обновляем winner в турнире
   try{
     const tref=db.ref('tournaments/'+currentRoomTournamentId);
     const ts=await tref.once('value');const t=ts.val();if(!t)return;
@@ -933,13 +917,7 @@ async function updateTournamentStandings(result){
     let pairs,key;
     if(t.type==='swiss'){pairs=(t.roundsData&&t.roundsData[round]&&t.roundsData[round].pairings)||[];key='roundsData';}
     else{pairs=(t.bracket&&t.bracket[round])||[];key='bracket';}
-    let winner=null;
     const myU=myProfile.username;
-    const oppU=oppProfile?oppProfile.name:null;
-    // определяем победителя по результату
-    if(result==='win')winner=myU;
-    else if(result==='loss')winner=null; // определим ниже по комнате
-    // проще: найти pair с моим участием и roomCode
     let idx=-1;
     for(let i=0;i<pairs.length;i++){
       if(pairs[i].a===myU||pairs[i].b===myU){idx=i;break;}
@@ -953,28 +931,9 @@ async function updateTournamentStandings(result){
         p.winner=opp;
       }
       await db.ref(`tournaments/${currentRoomTournamentId}/${key}/${round}`).set(pairs);
-      // очки начисляем при advance
     }
   }catch(e){}
 }
-// отслеживание текущего раунда моей партии
-let currentRoomRound=null;
-
-/* при входе в турнирную комнату сохраняем round */
-const _origJoin=joinOnlineRoom;
-joinOnlineRoom=async function(codeArg){
-  if(!await ensureFirebase())return;
-  const input=codeArg||document.getElementById('roomCodeInput').value.trim().toUpperCase();
-  if(input.length!==6){alert('Введите код.');return;}
-  const ref=db.ref('rooms/'+input),snap=await ref.once('value');
-  if(!snap.exists()){alert('Комната не найдена.');return;}
-  const d=snap.val();
-  if(d.status==='playing'){alert('Игра уже идёт.');return;}
-  currentRoomCode=input;myColor='b';flipped=true;currentRoomTournamentId=d.tournamentId||null;currentRoomRound=d.round||1;onlineMode=true;
-  reset();oppProfile=d.host;flipped=true;const initialState=newState();state=initialState;onlinePlies=0;render();showScreen('gameScreen');
-  await ref.update({status:'playing',guest:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating,title:myProfile.title},state:serializeState(initialState),lastMove:null,moveSeq:0,updatedBy:myProfile.id});
-  roomRef=ref;roomRef.on('value',snap=>{const data=snap.val();if(!data||!data.updatedBy)return;if(data.updatedBy===myProfile.id)return;if(data.state&&typeof data.moveSeq==='number'&&data.moveSeq>onlinePlies)applyRemoteState(data);if(data.gameOver&&!ratingApplied)handleRemoteGameOver(data);if(data.drawOffer&&data.drawOffer.by!==myProfile.id&&!gameOver)document.getElementById('drawOfferModal').classList.add('show');else if(!data.drawOffer)document.getElementById('drawOfferModal').classList.remove('show');});
-};
 
 /* SETTINGS */
 function openSettings(){
