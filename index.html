@@ -13,42 +13,33 @@ body.theme-dark{--bg:#0f1117;--panel:#181c26;--border:#2a3040;--text:#eef2ff;--t
 body.theme-light{--bg:#f2f4f8;--panel:#fff;--border:#d8dce5;--text:#111827;--text-dim:#64748b;--btn:#e5e9f2;--btn-hover:#d5dbe8;--modal:#fff;--accent:#2563eb}
 body.theme-ocean{--bg:#071a2b;--panel:#0f2d47;--border:#1b4a73;--text:#e0f2fe;--text-dim:#7fb4d8;--btn:#123a5a;--btn-hover:#1c5680;--modal:#0f2d47;--accent:#38bdf8}
 body.theme-forest{--bg:#0b1a12;--panel:#143021;--border:#224a33;--text:#dcfce7;--text-dim:#86b89b;--btn:#1c3f2b;--btn-hover:#2a5d40;--modal:#143021;--accent:#34d399}
-body.theme-sunset{--bg:#1c1014;--panel:#2a1a20;--border:#4a2a33;--text:#ffe4e6;--text-dim:#d8a0aa;--btn:#3a2229;--btn-hover:#55323b;--modal:#2a1a20;--accent:#fb7185}
-body.theme-purple{--bg:#120b1f;--panel:#1e1433;--border:#34245a;--text:#ede9fe;--text-dim:#a99bd0;--btn:#2a1d47;--btn-hover:#3e2c68;--modal:#1e1433;--accent:#a855f7}
 body.wallpaper-blue{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%)}
-body.wallpaper-purple{background:linear-gradient(135deg,#1a0b2e 0%,#4c1d95 50%,#1e1b4b 100%)}
 body.wallpaper-chess{background:#141414;background-image:repeating-conic-gradient(#262626 0% 25%,#141414 0% 50%);background-size:70px 70px}
 body.wallpaper-wood{background:linear-gradient(135deg,#3e2723,#6d4c41,#3e2723)}
-body.wallpaper-ocean{background:linear-gradient(135deg,#0c4a6e,#0ea5e9,#0c4a6e)}
-body.wallpaper-stars{background:#050816;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 90% 10%,#fff,transparent),radial-gradient(2px 2px at 10% 90%,#cbd5e1,transparent);background-repeat:no-repeat}
 .screen{display:none;flex-direction:column}
 .screen.active{display:flex}
 #authScreen{align-items:center;justify-content:center;padding:20px;min-height:100vh;position:fixed;inset:0;z-index:50}
 .home-content{display:flex;flex-direction:column;gap:12px;align-items:stretch;max-width:420px;width:100%;text-align:center}
 .home-content h1{font-size:34px;margin:0 0 8px;letter-spacing:1px}
-.home-content h3{margin:12px 0 4px;font-size:13px;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 .big-btn{background:var(--btn);color:var(--text);border:none;border-radius:12px;padding:15px 18px;font-size:16px;cursor:pointer;transition:background .15s,transform .05s;display:flex;align-items:center;justify-content:center;gap:10px}
 .big-btn:hover{background:var(--btn-hover)}
 .big-btn:active{transform:scale(.98)}
 .big-btn.primary{background:var(--accent);color:#fff}
-.big-btn.primary:hover{filter:brightness(1.1)}
 .toggle-group{display:flex;gap:8px;flex-wrap:wrap}
 .toggle-btn{flex:1;background:var(--btn);color:var(--text);border:none;border-radius:10px;padding:11px;font-size:14px;cursor:pointer;min-width:80px}
 .toggle-btn.active{background:var(--accent);color:#fff}
-.toggle-btn:hover:not(.active){background:var(--btn-hover)}
 .join-row{display:flex;gap:8px}
 .join-row input,.auth-input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:16px;font-family:inherit}
 .join-row input{letter-spacing:2px;text-transform:uppercase;text-align:center;font-family:ui-monospace,monospace}
-.join-row input:focus,.auth-input:focus{outline:2px solid var(--accent)}
 .join-row button{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}
 .app{display:flex;min-height:100vh}
 .sidebar{width:var(--sb);background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px 12px;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.logo{font-size:20px;font-weight:800;letter-spacing:.5px;padding:4px 8px 12px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.logo{font-size:20px;font-weight:800;padding:4px 8px 12px;border-bottom:1px solid var(--border);margin-bottom:8px}
 .sidebar nav{display:flex;flex-direction:column;gap:4px;flex:1}
-.sidebar nav button{background:transparent;color:var(--text);border:none;border-radius:10px;padding:12px 14px;font-size:15px;text-align:left;cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:10px}
+.sidebar nav button{background:transparent;color:var(--text);border:none;border-radius:10px;padding:12px 14px;font-size:15px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px}
 .sidebar nav button:hover{background:var(--btn)}
 .sidebar-profile{margin-top:auto;padding:12px;background:var(--btn);border-radius:10px;font-size:13px;display:flex;flex-direction:column;gap:4px}
-.sidebar-profile .nm{font-weight:700;font-size:14px;color:var(--text)}
+.sidebar-profile .nm{font-weight:700;font-size:14px}
 .sidebar-profile .rt{color:var(--accent);font-weight:700}
 .sidebar-profile button{margin-top:6px;background:#b91c1c;color:#fff;padding:7px;font-size:12px}
 .app.playing .sidebar{display:none}
@@ -63,15 +54,16 @@ body.wallpaper-stars{background:#050816;background-image:radial-gradient(2px 2px
 #gameScreen main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:12px;gap:18px;flex-wrap:wrap}
 #clockBar{display:none;background:var(--panel);border-radius:10px;padding:8px 14px;font-size:15px;font-family:ui-monospace,monospace;margin-bottom:4px}
 #clockBar.warn{color:#f87171;background:#3a1818}
-button{background:var(--btn);color:var(--text);border:none;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;transition:background .15s}
+button{background:var(--btn);color:var(--text);border:none;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
 button:hover:not(:disabled){background:var(--btn-hover)}
 button:disabled{opacity:.4;cursor:default}
 #board{display:grid;grid-template-columns:repeat(8,var(--cell));grid-template-rows:repeat(8,var(--cell));border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7);user-select:none;touch-action:none;position:relative}
+#boardArrows{position:absolute;inset:0;pointer-events:none;z-index:50}
 .sq{position:relative;width:var(--cell);height:var(--cell);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sq.light{background:var(--light)}
 .sq.dark{background:var(--dark)}
 .sq.last{box-shadow:inset 0 0 0 5px rgba(255,196,0,.75)}
-.sq.sel{box-shadow:inset 0 0 0 5px var(--accent,#3b82f6)}
+.sq.sel{box-shadow:inset 0 0 0 5px var(--accent)}
 .sq.check::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,40,40,.9),rgba(255,40,40,0) 72%)}
 .sq.drag-src .piece{opacity:0}
 .piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Apple Symbols","DejaVu Sans",sans-serif;font-size:calc(var(--cell)*.85);line-height:1;user-select:none;pointer-events:none;font-weight:700}
@@ -81,10 +73,8 @@ button:disabled{opacity:.4;cursor:default}
 .skin-outline .piece.b{color:transparent;-webkit-text-stroke:1.8px #fff;filter:none}
 .skin-neon .piece.w{color:#00f0ff;filter:drop-shadow(0 0 8px #00f0ff) drop-shadow(0 0 16px #00f0ff)}
 .skin-neon .piece.b{color:#ff00f0;filter:drop-shadow(0 0 8px #ff00f0) drop-shadow(0 0 16px #ff00f0)}
-.skin-wood .piece.w{color:#f4e4c1;filter:drop-shadow(0 0 2px #5c3317) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.skin-wood .piece.b{color:#5c3317;filter:drop-shadow(0 0 2px #f4e4c1) drop-shadow(0 2px 3px rgba(0,0,0,.4))}
-.skin-glass .piece.w{color:rgba(255,255,255,.9);filter:drop-shadow(0 0 6px rgba(120,180,255,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-.skin-glass .piece.b{color:rgba(15,15,25,.9);filter:drop-shadow(0 0 6px rgba(255,120,220,.85)) drop-shadow(0 2px 3px rgba(255,255,255,.35))}
+.skin-wood .piece.w{color:#f4e4c1;filter:drop-shadow(0 0 2px #5c3317)}
+.skin-wood .piece.b{color:#5c3317;filter:drop-shadow(0 0 2px #f4e4c1)}
 .coord{position:absolute;font-size:calc(var(--cell)*.16);opacity:.55;font-family:ui-monospace,monospace;pointer-events:none;font-weight:700}
 .coord.file{right:3px;bottom:2px}
 .coord.rank{left:3px;top:2px}
@@ -98,61 +88,60 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 #log .num{color:var(--text-dim);opacity:.6}
 #undo{width:100%;padding:10px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;transition:transform .1s,border-color .15s;text-align:left}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;cursor:pointer;text-align:left}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card .ico{font-size:32px;margin-bottom:6px;display:block}
 .card .ttl{font-weight:700;font-size:16px;margin-bottom:4px}
 .card .sub{color:var(--text-dim);font-size:13px}
 .crown-box{background:linear-gradient(135deg,rgba(251,191,36,.15),rgba(251,191,36,.05));border:1px solid rgba(251,191,36,.4);border-radius:16px;padding:18px;text-align:center;margin-bottom:16px}
 .crown-box .crown{font-size:52px;line-height:1;filter:drop-shadow(0 4px 12px rgba(251,191,36,.6))}
-.crown-box .crown-name{font-size:20px;font-weight:800;margin-top:6px;letter-spacing:.5px}
+.crown-box .crown-name{font-size:20px;font-weight:800;margin-top:6px}
 .crown-box .crown-rating{color:var(--accent);font-weight:700;font-size:14px;margin-top:2px}
 .lb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:14px;border:1px solid var(--border)}
 .lb-row.me{background:var(--accent);color:#fff;border-color:transparent}
 .lb-rank{font-weight:800;width:26px}
 .lb-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb-stats{color:var(--text-dim);font-size:11px;font-family:ui-monospace,monospace}
-.lb-row.me .lb-stats{color:rgba(255,255,255,.85)}
 .lb-rating{font-weight:800;font-family:ui-monospace,monospace;min-width:46px;text-align:right}
-.title-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:800;margin-left:5px;vertical-align:middle}
+.title-badge{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:800;margin-left:5px}
 .title-GM{background:#fbbf24;color:#000}
 .title-KGM{background:#cbd5e1;color:#000}
 .title-KMS{background:#cd7f32;color:#fff}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
 .modal.show{display:flex}
-.modal-card{background:var(--modal);color:var(--text);border-radius:16px;padding:22px 24px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.8);border:1px solid var(--border)}
+.modal-card{background:var(--modal);color:var(--text);border-radius:16px;padding:22px 24px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.8);border:1px solid var(--border)}
 .modal-card h2{margin:0 0 16px;font-size:18px}
-.modal-card h3{margin:18px 0 8px;font-size:12px;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
-.modal-card .close{margin-top:16px;width:100%;padding:12px;font-size:15px}
+.modal-card h3{margin:14px 0 6px;font-size:12px;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .option-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .option-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;background:var(--btn);border-radius:10px;border:2px solid transparent;cursor:pointer;font-size:12px;color:var(--text)}
-.option-btn:hover{background:var(--btn-hover)}
 .option-btn.active{border-color:var(--accent)}
-.option-btn .preview{font-size:26px;line-height:1;height:32px;display:flex;align-items:center;justify-content:center}
 .option-btn .swatch{width:32px;height:32px;border-radius:6px;border:1px solid rgba(0,0,0,.2)}
 .promo-btn{background:var(--btn);border-radius:10px;padding:8px 12px;font-size:36px;cursor:pointer;border:none;color:inherit}
-.admin-row{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--panel);border-radius:10px;font-size:14px;text-align:left;border:1px solid var(--border);margin-bottom:8px}
-.admin-info b{color:var(--text)}
-.admin-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.admin-btn-ban{background:#b91c1c;color:#fff}.admin-btn-ban:hover{background:#dc2626}
-.admin-btn-unban{background:#15803d;color:#fff}.admin-btn-unban:hover{background:#16a34a}
-.admin-btn-reset{background:#b45309;color:#fff}.admin-btn-reset:hover{background:#d97706}
-.admin-btn-delete{background:#7f1d1d;color:#fff}.admin-btn-delete:hover{background:#991b1b}
-.admin-btn-season{background:#6d28d9;color:#fff}.admin-btn-season:hover{background:#7c3aed}
-.banned-tag{color:#f87171;font-weight:700;font-size:12px}
+.admin-row{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--panel);border-radius:10px;font-size:14px;border:1px solid var(--border);margin-bottom:8px}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-btn-ban{background:#b91c1c;color:#fff}
+.admin-btn-unban{background:#15803d;color:#fff}
+.admin-btn-reset{background:#b45309;color:#fff}
+.admin-btn-delete{background:#7f1d1d;color:#fff}
+.admin-btn-season{background:#6d28d9;color:#fff}
 .admin-stats{font-size:12px;color:var(--text-dim)}
-.admin-section-title{font-size:12px;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.6px;text-align:left;margin:12px 0 6px}
+.admin-section-title{font-size:12px;color:var(--text-dim);font-weight:700;text-transform:uppercase;margin:12px 0 6px}
 .open-room-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:13px;border:1px solid var(--border)}
 .open-room-row .code{font-family:ui-monospace,monospace;font-weight:700;color:var(--accent)}
-.t-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--panel);border-radius:10px;margin-bottom:6px;font-size:13px;border:1px solid var(--border);flex-wrap:wrap}
-.t-row .t-name{font-weight:700;flex:1}
-.t-type{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--btn);color:var(--text-dim)}
-.pair-row{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--btn);border-radius:8px;margin:4px 0;font-size:13px}
-.pair-row .vs{color:var(--text-dim);font-size:11px}
-.bracket-round{margin-bottom:10px}
-.bracket-round h4{margin:4px 0;font-size:12px;color:var(--text-dim);text-transform:uppercase}
+.analysis-move{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--btn);border-radius:8px;margin-bottom:4px;cursor:pointer;font-size:14px}
+.analysis-move:hover{background:var(--btn-hover)}
+.analysis-move.blunder{background:#7f1d1d;color:#fff}
+.analysis-move.mistake{background:#b45309;color:#fff}
+.analysis-move.inaccuracy{background:#a16207;color:#fff}
+.analysis-move.good{background:#15803d;color:#fff}
+.analysis-label{font-weight:800;margin-left:auto}
+.analysis-move-num{color:var(--text-dim);width:22px;text-align:right}
+.analysis-move.blunder .analysis-move-num,.analysis-move.mistake .analysis-move-num,.analysis-move.inaccuracy .analysis-move-num,.analysis-move.good .analysis-move-num{color:rgba(255,255,255,.7)}
+.tab-bar{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--btn);color:var(--text);border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+.tab-btn.active{background:var(--accent);color:#fff}
 @media(max-width:900px){:root{--sb:70px}.sidebar nav button{font-size:0;padding:12px;justify-content:center;gap:0}.sidebar nav button::first-letter{font-size:20px}.logo{font-size:0;text-align:center}.logo::first-letter{font-size:22px}.sidebar-profile .nm,.sidebar-profile .rt{display:none}.sidebar-profile button{font-size:0}.sidebar-profile button::first-letter{font-size:14px}}
-@media(max-width:760px){:root{--cell:min(9vw,7vh,64px)}.content{padding:10px}#gameScreen main{padding:6px;gap:10px}aside.panel{width:min(92vw,360px)}#log{height:150px}#playersInfo{width:100%;justify-content:flex-start;order:3}}
+@media(max-width:760px){:root{--cell:min(9vw,7vh,64px)}.content{padding:10px}aside.panel{width:min(92vw,360px)}#log{height:150px}#playersInfo{width:100%;justify-content:flex-start;order:3}}
 </style>
 </head>
 <body class="theme-dark">
@@ -164,8 +153,8 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
       <button class="toggle-btn active" id="tabLogin" onclick="switchAuthTab('login')">Вход</button>
       <button class="toggle-btn" id="tabRegister" onclick="switchAuthTab('register')">Регистрация</button>
     </div>
-    <input id="authUsername" class="auth-input" placeholder="Логин (латиница, цифры, _)" maxlength="20" autocomplete="username">
-    <input id="authPassword" class="auth-input" type="password" placeholder="Пароль" maxlength="30" autocomplete="current-password">
+    <input id="authUsername" class="auth-input" placeholder="Логин" maxlength="20">
+    <input id="authPassword" class="auth-input" type="password" placeholder="Пароль" maxlength="30">
     <input id="authDisplayName" class="auth-input" placeholder="Имя в игре" maxlength="20" style="display:none">
     <div id="authError" style="color:#f87171;font-size:13px;min-height:18px"></div>
     <button class="big-btn primary" id="authSubmitBtn" onclick="submitAuth()">Войти</button>
@@ -178,9 +167,11 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
     <nav>
       <button onclick="showScreen('homeScreen')">🏠 Главная</button>
       <button onclick="showScreen('botMenu')">🤖 С ботом</button>
+      <button onclick="showScreen('adaptiveMenu')">🧠 Адаптивный</button>
       <button onclick="showOnlineMenu()">🌐 Онлайн</button>
       <button onclick="showTournaments()">🏅 Турниры</button>
       <button onclick="showLeaderboard()">🏆 Рейтинг</button>
+      <button onclick="showTraining()">📚 Обучение</button>
       <button onclick="openSettings()">⚙ Настройки</button>
       <button id="adminBtn" onclick="showAdminPanel()" style="display:none;color:#a78bfa">🛡 Админка</button>
     </nav>
@@ -193,63 +184,70 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
   <main class="content">
 
     <div id="homeScreen" class="screen active">
-      <div class="crown-box" id="crownBox">
-        <div class="crown">👑</div>
-        <div class="crown-name" id="topLeaderName">—</div>
-        <div class="crown-rating" id="topLeaderRating">Топ-1 рейтинг</div>
-      </div>
+      <div class="crown-box"><div class="crown">👑</div><div class="crown-name" id="topLeaderName">—</div><div class="crown-rating" id="topLeaderRating">Топ-1 рейтинг</div></div>
       <h1 style="margin:0 0 4px">Главная</h1>
-      <p style="color:var(--text-dim);margin:0">Выберите режим игры</p>
+      <p style="color:var(--text-dim);margin:0">Выберите режим</p>
       <div class="grid">
-        <div class="card" onclick="showScreen('botMenu')"><span class="ico">🤖</span><div class="ttl">С ботом</div><div class="sub">3 уровня сложности и таймер</div></div>
-        <div class="card" onclick="showOnlineMenu()"><span class="ico">🌐</span><div class="ttl">Онлайн</div><div class="sub">Комнаты, поиск игры и рейтинг</div></div>
-        <div class="card" onclick="showTournaments()"><span class="ico">🏅</span><div class="ttl">Турниры</div><div class="sub">Швейцарка и плей-офф</div></div>
-        <div class="card" onclick="showLeaderboard()"><span class="ico">🏆</span><div class="ttl">Рейтинг</div><div class="sub">Топ игроков и титулы</div></div>
-        <div class="card" onclick="openSettings()"><span class="ico">⚙</span><div class="ttl">Настройки</div><div class="sub">Скины, доски, темы, обои</div></div>
+        <div class="card" onclick="showScreen('botMenu')"><span class="ico">🤖</span><div class="ttl">С ботом</div><div class="sub">3 уровня сложности</div></div>
+        <div class="card" onclick="showScreen('adaptiveMenu')"><span class="ico">🧠</span><div class="ttl">Адаптивный бот</div><div class="sub">Учится на вас, растёт</div></div>
+        <div class="card" onclick="showOnlineMenu()"><span class="ico">🌐</span><div class="ttl">Онлайн</div><div class="sub">Комнаты, поиск игры</div></div>
+        <div class="card" onclick="showTournaments()"><span class="ico">🏅</span><div class="ttl">Турниры</div><div class="sub">Швейцарка</div></div>
+        <div class="card" onclick="showLeaderboard()"><span class="ico">🏆</span><div class="ttl">Рейтинг</div><div class="sub">Топ игроков</div></div>
+        <div class="card" onclick="showTraining()"><span class="ico">📚</span><div class="ttl">Обучение</div><div class="sub">Задачи, дебюты, партии</div></div>
+        <div class="card" onclick="openSettings()"><span class="ico">⚙</span><div class="ttl">Настройки</div><div class="sub">Скины, темы</div></div>
       </div>
     </div>
 
     <div id="botMenu" class="screen">
       <h1 style="margin:0 0 12px">Игра с ботом</h1>
-      <p style="color:var(--text-dim)">Вы играете:</p>
       <div class="toggle-group">
         <button class="toggle-btn active" id="colorWhite" onclick="selectBotColor('w')">♔ Белыми</button>
         <button class="toggle-btn" id="colorBlack" onclick="selectBotColor('b')">♚ Чёрными</button>
       </div>
-      <h3 style="font-size:13px;color:var(--text-dim);margin:14px 0 6px;text-transform:uppercase">Время на партию</h3>
+      <h3 style="font-size:13px;color:var(--text-dim);margin:14px 0 6px;text-transform:uppercase">Время</h3>
       <div class="toggle-group">
-        <button class="toggle-btn active" id="timerNone" onclick="selectBotTimer(0)">Без времени</button>
+        <button class="toggle-btn active" id="timerNone" onclick="selectBotTimer(0)">Без</button>
         <button class="toggle-btn" id="timer5" onclick="selectBotTimer(5)">5 мин</button>
         <button class="toggle-btn" id="timer10" onclick="selectBotTimer(10)">10 мин</button>
       </div>
       <h3 style="font-size:13px;color:var(--text-dim);margin:14px 0 6px;text-transform:uppercase">Сложность</h3>
       <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
-        <div class="card" onclick="startBotGame('easy')"><span class="ico">😊</span><div class="ttl">Лёгкий</div><div class="sub">Случайные ходы</div></div>
-        <div class="card" onclick="startBotGame('medium')"><span class="ico">😐</span><div class="ttl">Средний</div><div class="sub">Глубина 2</div></div>
-        <div class="card" onclick="startBotGame('hard')"><span class="ico">😈</span><div class="ttl">Сложный</div><div class="sub">Глубина 3</div></div>
+        <div class="card" onclick="startBotGame('easy')"><span class="ico">😊</span><div class="ttl">Лёгкий</div></div>
+        <div class="card" onclick="startBotGame('medium')"><span class="ico">😐</span><div class="ttl">Средний</div></div>
+        <div class="card" onclick="startBotGame('hard')"><span class="ico">😈</span><div class="ttl">Сложный</div></div>
       </div>
+    </div>
+
+    <div id="adaptiveMenu" class="screen">
+      <h1 style="margin:0 0 12px">🧠 Адаптивный бот</h1>
+      <p style="color:var(--text-dim);margin:0 0 12px">Бот учится на ваших ходах. Каждая партия — +1 уровень. К 20-й партии он начнёт предсказывать ваши ходы.</p>
+      <div id="adaptiveStats" style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px"></div>
+      <div class="toggle-group" style="margin-bottom:12px">
+        <button class="toggle-btn active" id="adColorWhite" onclick="adSelectColor('w')">♔ Белыми</button>
+        <button class="toggle-btn" id="adColorBlack" onclick="adSelectColor('b')">♚ Чёрными</button>
+      </div>
+      <button class="big-btn primary" onclick="startAdaptiveGame()">🎮 Играть</button>
     </div>
 
     <div id="onlineMenu" class="screen">
       <h1 style="margin:0 0 12px">Игра онлайн</h1>
       <div class="grid" style="grid-template-columns:1fr 1fr">
-        <div class="card" onclick="findGame()"><span class="ico">🔍</span><div class="ttl">Найти игру</div><div class="sub">Подбор соперника по рейтингу</div></div>
-        <div class="card" onclick="createOnlineRoom()"><span class="ico">➕</span><div class="ttl">Создать комнату</div><div class="sub">Получите код и отправьте другу</div></div>
+        <div class="card" onclick="findGame()"><span class="ico">🔍</span><div class="ttl">Найти игру</div><div class="sub">Подбор по рейтингу</div></div>
+        <div class="card" onclick="createOnlineRoom()"><span class="ico">➕</span><div class="ttl">Создать комнату</div><div class="sub">Код другу</div></div>
       </div>
       <h3 style="font-size:13px;color:var(--text-dim);margin:18px 0 6px;text-transform:uppercase">Открытые комнаты</h3>
-      <div id="openRoomsList" style="display:flex;flex-direction:column;gap:6px"></div>
-      <h3 style="font-size:13px;color:var(--text-dim);margin:18px 0 6px;text-transform:uppercase">Войти по коду</h3>
+      <div id="openRoomsList"></div>
+      <h3 style="font-size:13px;color:var(--text-dim);margin:18px 0 6px;text-transform:uppercase">По коду</h3>
       <div class="join-row">
-        <input id="roomCodeInput" placeholder="КОД" maxlength="6" autocomplete="off">
+        <input id="roomCodeInput" placeholder="КОД" maxlength="6">
         <button onclick="joinOnlineRoom()">Войти</button>
       </div>
       <div id="roomInfo" style="display:none;margin-top:12px"></div>
     </div>
 
     <div id="searchingScreen" class="screen" style="align-items:center;justify-content:center;min-height:60vh;text-align:center">
-      <div style="font-size:64px;animation:spin 2s linear infinite">⏳</div>
+      <div style="font-size:64px">⏳</div>
       <h2 style="margin:12px 0">Поиск соперника...</h2>
-      <p style="color:var(--text-dim)" id="searchInfo">Ожидание другого игрока</p>
       <button class="big-btn" onclick="cancelFindGame()">Отмена</button>
     </div>
 
@@ -259,13 +257,23 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
     </div>
 
     <div id="leaderboardScreen" class="screen">
-      <h1 style="margin:0 0 12px">🏆 Таблица рейтинга</h1>
+      <h1 style="margin:0 0 12px">🏆 Рейтинг</h1>
       <div id="leaderboardList"></div>
+    </div>
+
+    <div id="trainingScreen" class="screen">
+      <h1 style="margin:0 0 12px">📚 Обучение</h1>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="puzzles" onclick="showTrainingTab('puzzles')">🎯 Угадай ход</button>
+        <button class="tab-btn" data-tab="openings" onclick="showTrainingTab('openings')">📖 Дебюты</button>
+        <button class="tab-btn" data-tab="history" onclick="showTrainingTab('history')">📜 Исторические партии</button>
+      </div>
+      <div id="trainingContent"></div>
     </div>
 
     <div id="adminScreen" class="screen">
       <h1 style="margin:0 0 12px">🛡 Админ-панель</h1>
-      <button class="big-btn admin-btn-season" onclick="adminResetSeason()">♻ Завершить сезон (мягкий сброс ELO)</button>
+      <button class="big-btn admin-btn-season" onclick="adminResetSeason()">♻ Завершить сезон</button>
       <div class="admin-section-title">Турниры</div>
       <div id="adminTournamentsList"></div>
       <button class="big-btn" style="background:#15803d;color:#fff;padding:10px;font-size:14px;margin-top:8px" onclick="adminCreateTournament()">➕ Создать турнир</button>
@@ -278,23 +286,27 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
         <h1>♟</h1>
         <div id="playersInfo"></div>
         <nav>
-          <button onclick="toggleFlip()" title="Перевернуть">⇅</button>
-          <button onclick="resign()" title="Сдаться">🏳</button>
-          <button id="drawBtn" onclick="offerDraw()" title="Ничья" style="display:none">🤝</button>
-          <button onclick="showScreen('homeScreen')" title="Меню">☰</button>
+          <button onclick="toggleFlip()">⇅</button>
+          <button onclick="resign()">🏳</button>
+          <button id="drawBtn" onclick="offerDraw()" style="display:none">🤝</button>
+          <button onclick="showScreen('homeScreen')">☰</button>
           <button onclick="openSettings()">⚙</button>
         </nav>
       </header>
       <main>
         <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
           <div id="clockBar"><span>⏱ </span><b id="clockValue">--:--</b></div>
-          <div id="board"></div>
+          <div id="boardWrapper" style="position:relative">
+            <div id="board"></div>
+            <svg id="boardArrows" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          </div>
         </div>
         <aside class="panel">
           <div id="status">Ход белых.</div>
           <div id="log"></div>
           <button onclick="showHint()" style="width:100%;padding:10px;font-size:14px">💡 Подсказка</button>
           <button onclick="exportPGN()" style="width:100%;padding:10px;font-size:14px">📋 PGN</button>
+          <button onclick="openAnalysis()" style="width:100%;padding:10px;font-size:14px;background:#6d28d9;color:#fff">📊 Разбор партии</button>
           <button id="undo" style="width:100%;padding:10px;font-size:14px">↩ Отменить ход</button>
         </aside>
       </main>
@@ -305,54 +317,45 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 
 <div id="promoModal" class="modal"><div class="modal-card" style="max-width:340px;text-align:center"><h2>Превращение пешки</h2><div id="promoOptions" style="display:flex;gap:10px;justify-content:center"></div></div></div>
 <div id="resultModal" class="modal"><div class="modal-card" style="text-align:center;max-width:360px"><div id="resultEmoji" style="font-size:64px;margin-bottom:8px"></div><h2 id="resultTitle" style="margin:0 0 12px"></h2><p id="resultDelta" style="font-size:20px;color:var(--accent);margin:12px 0 0"></p><button class="close" onclick="closeResultModal()">OK</button></div></div>
-<div id="drawOfferModal" class="modal"><div class="modal-card" style="text-align:center;max-width:340px"><h2>Соперник предлагает ничью</h2><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button style="background:#15803d;color:#fff;padding:12px 20px;font-size:15px" onclick="respondDraw(true)">Принять</button><button style="background:#b91c1c;color:#fff;padding:12px 20px;font-size:15px" onclick="respondDraw(false)">Отклонить</button></div></div></div>
+<div id="drawOfferModal" class="modal"><div class="modal-card" style="text-align:center;max-width:340px"><h2>Соперник предлагает ничью</h2><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button style="background:#15803d;color:#fff;padding:12px 20px" onclick="respondDraw(true)">Принять</button><button style="background:#b91c1c;color:#fff;padding:12px 20px" onclick="respondDraw(false)">Отклонить</button></div></div></div>
+<div id="analysisModal" class="modal"><div class="modal-card"><h2>📊 Разбор партии</h2><div id="analysisList"></div><button class="close" onclick="document.getElementById('analysisModal').classList.remove('show')">Закрыть</button></div></div>
+<div id="trainingModal" class="modal"><div class="modal-card" style="max-width:600px"><h2 id="trainingTitle">Задача</h2><div id="trainingBody"></div><button class="close" onclick="closeTrainingModal()">Закрыть</button></div></div>
 
 <div id="settingsModal" class="modal">
   <div class="modal-card">
     <h2>⚙ Настройки</h2>
     <div id="settingsAccountInfo" style="font-size:13px;color:var(--text-dim);margin-bottom:8px"></div>
-    <h3>Имя в рейтинге</h3>
-    <input id="nameInput" type="text" maxlength="20" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:14px;margin-bottom:4px">
+    <h3>Имя</h3>
+    <input id="nameInput" type="text" maxlength="20" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--btn);color:var(--text);font-size:14px">
     <h3>Скин фигур</h3>
     <div class="option-grid">
-      <button class="option-btn" data-skin="classic"><span class="preview"><span class="piece w" style="font-size:26px">♚</span></span><span>Классика</span></button>
-      <button class="option-btn" data-skin="outline"><span class="preview"><span class="piece w" style="font-size:26px;color:transparent;-webkit-text-stroke:1.5px #111">♚</span></span><span>Контур</span></button>
-      <button class="option-btn" data-skin="neon"><span class="preview"><span class="piece w" style="font-size:26px;color:#0ff">♚</span></span><span>Неон</span></button>
-      <button class="option-btn" data-skin="wood"><span class="preview"><span class="piece w" style="font-size:26px;color:#f4e4c1">♚</span></span><span>Дерево</span></button>
-      <button class="option-btn" data-skin="glass"><span class="preview"><span class="piece w" style="font-size:26px;color:rgba(255,255,255,.9)">♚</span></span><span>Стекло</span></button>
+      <button class="option-btn" data-skin="classic"><span class="preview piece w" style="font-size:26px">♚</span><span>Классика</span></button>
+      <button class="option-btn" data-skin="outline"><span class="preview piece w" style="font-size:26px;color:transparent;-webkit-text-stroke:1.5px #111">♚</span><span>Контур</span></button>
+      <button class="option-btn" data-skin="neon"><span class="preview piece w" style="font-size:26px;color:#0ff">♚</span><span>Неон</span></button>
+      <button class="option-btn" data-skin="wood"><span class="preview piece w" style="font-size:26px;color:#f4e4c1">♚</span><span>Дерево</span></button>
     </div>
     <h3>Скин доски</h3>
     <div class="option-grid">
       <button class="option-btn" data-board="classic"><span class="swatch" style="background:linear-gradient(135deg,#f0d9b5 50%,#b58863 50%)"></span><span>Классика</span></button>
       <button class="option-btn" data-board="green"><span class="swatch" style="background:linear-gradient(135deg,#eeeed2 50%,#769656 50%)"></span><span>Зелёная</span></button>
       <button class="option-btn" data-board="blue"><span class="swatch" style="background:linear-gradient(135deg,#dee3e6 50%,#8ca2ad 50%)"></span><span>Синяя</span></button>
-      <button class="option-btn" data-board="gray"><span class="swatch" style="background:linear-gradient(135deg,#cccccc 50%,#888888 50%)"></span><span>Серая</span></button>
       <button class="option-btn" data-board="wood"><span class="swatch" style="background:linear-gradient(135deg,#d4a76a 50%,#6b3410 50%)"></span><span>Дерево</span></button>
-      <button class="option-btn" data-board="pink"><span class="swatch" style="background:linear-gradient(135deg,#f8d7da 50%,#c94a5e 50%)"></span><span>Розовая</span></button>
-      <button class="option-btn" data-board="brown"><span class="swatch" style="background:linear-gradient(135deg,#e6c9a8 50%,#7b4b2a 50%)"></span><span>Коричневая</span></button>
-      <button class="option-btn" data-board="marble"><span class="swatch" style="background:linear-gradient(135deg,#f5f5f5 50%,#9aa0a6 50%)"></span><span>Мрамор</span></button>
     </div>
-    <h3>Тема интерфейса</h3>
+    <h3>Тема</h3>
     <div class="option-grid">
-      <button class="option-btn" data-theme="dark"><span class="swatch" style="background:#0f1117;border-color:#2a3040"></span><span>Тёмная</span></button>
-      <button class="option-btn" data-theme="light"><span class="swatch" style="background:#f2f4f8;border-color:#d8dce5"></span><span>Светлая</span></button>
-      <button class="option-btn" data-theme="ocean"><span class="swatch" style="background:#071a2b;border-color:#1b4a73"></span><span>Океан</span></button>
-      <button class="option-btn" data-theme="forest"><span class="swatch" style="background:#0b1a12;border-color:#224a33"></span><span>Лес</span></button>
-      <button class="option-btn" data-theme="sunset"><span class="swatch" style="background:#1c1014;border-color:#4a2a33"></span><span>Закат</span></button>
-      <button class="option-btn" data-theme="purple"><span class="swatch" style="background:#120b1f;border-color:#34245a"></span><span>Фиолет</span></button>
+      <button class="option-btn" data-theme="dark"><span class="swatch" style="background:#0f1117"></span><span>Тёмная</span></button>
+      <button class="option-btn" data-theme="light"><span class="swatch" style="background:#f2f4f8"></span><span>Светлая</span></button>
+      <button class="option-btn" data-theme="ocean"><span class="swatch" style="background:#071a2b"></span><span>Океан</span></button>
+      <button class="option-btn" data-theme="forest"><span class="swatch" style="background:#0b1a12"></span><span>Лес</span></button>
     </div>
     <h3>Обои</h3>
     <div class="option-grid">
-      <button class="option-btn" data-wall="none"><span class="swatch" style="background:#0f1117"></span><span>Без обоев</span></button>
+      <button class="option-btn" data-wall="none"><span class="swatch" style="background:#0f1117"></span><span>Без</span></button>
       <button class="option-btn" data-wall="blue"><span class="swatch" style="background:linear-gradient(135deg,#0f172a,#1e3a8a)"></span><span>Синие</span></button>
-      <button class="option-btn" data-wall="purple"><span class="swatch" style="background:linear-gradient(135deg,#1a0b2e,#4c1d95)"></span><span>Фиолет</span></button>
       <button class="option-btn" data-wall="chess"><span class="swatch" style="background:repeating-conic-gradient(#262626 0% 25%,#141414 0% 50%);background-size:14px 14px"></span><span>Шахматы</span></button>
       <button class="option-btn" data-wall="wood"><span class="swatch" style="background:linear-gradient(135deg,#3e2723,#6d4c41)"></span><span>Дерево</span></button>
-      <button class="option-btn" data-wall="ocean"><span class="swatch" style="background:linear-gradient(135deg,#0c4a6e,#0ea5e9)"></span><span>Океан</span></button>
-      <button class="option-btn" data-wall="stars"><span class="swatch" style="background:#050816"></span><span>Звёзды</span></button>
     </div>
-    <h3>Прочее</h3>
-    <div class="toggle-group">
+    <div class="toggle-group" style="margin-top:12px">
       <button class="toggle-btn" id="soundToggle" onclick="toggleSound()">🔊 Звук: вкл</button>
       <button class="toggle-btn" id="coordsToggle" onclick="toggleCoords()">🔤 Координаты: вкл</button>
     </div>
@@ -361,24 +364,10 @@ aside.panel{width:min(92vw,260px);display:flex;flex-direction:column;gap:10px}
 </div>
 
 <script>
-const FIREBASE_CONFIG={
-  apiKey:"AIzaSyCJ0ygC7z_9vyyapVs186XVcNQLnhN2M0U",
-  authDomain:"chess-a5b27.firebaseapp.com",
-  databaseURL:"https://chess-a5b27-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId:"chess-a5b27",
-  storageBucket:"chess-a5b27.firebasestorage.app",
-  messagingSenderId:"269150638144",
-  appId:"1:269150638144:web:17132bec4fb785b6f30fa5",
-  measurementId:"G-ZHW6MC10NC"
-};
+const FIREBASE_CONFIG={apiKey:"AIzaSyCJ0ygC7z_9vyyapVs186XVcNQLnhN2M0U",authDomain:"chess-a5b27.firebaseapp.com",databaseURL:"https://chess-a5b27-default-rtdb.europe-west1.firebasedatabase.app",projectId:"chess-a5b27",storageBucket:"chess-a5b27.firebasestorage.app",messagingSenderId:"269150638144",appId:"1:269150638144:web:17132bec4fb785b6f30fa5"};
 const ADMIN_USERNAMES=['syperdak9'];
 const ADMIN_NAME_LOCK={syperdak9:'chipapik'};
-const BOARD_SKINS={
-  classic:{light:'#f0d9b5',dark:'#b58863'},green:{light:'#eeeed2',dark:'#769656'},
-  blue:{light:'#dee3e6',dark:'#8ca2ad'},gray:{light:'#cccccc',dark:'#888888'},
-  wood:{light:'#d4a76a',dark:'#6b3410'},pink:{light:'#f8d7da',dark:'#c94a5e'},
-  brown:{light:'#e6c9a8',dark:'#7b4b2a'},marble:{light:'#f5f5f5',dark:'#9aa0a6'}
-};
+const BOARD_SKINS={classic:{light:'#f0d9b5',dark:'#b58863'},green:{light:'#eeeed2',dark:'#769656'},blue:{light:'#dee3e6',dark:'#8ca2ad'},wood:{light:'#d4a76a',dark:'#6b3410'}};
 let settings={pieceSkin:'classic',boardSkin:'classic',theme:'dark',wall:'none',sound:true,coords:true};
 try{const s=JSON.parse(localStorage.getItem('chess-settings')||'null');if(s)settings={...settings,...s};}catch(e){}
 function saveSettings(){try{localStorage.setItem('chess-settings',JSON.stringify(settings));}catch(e){}}
@@ -386,16 +375,15 @@ function applySettings(){
   document.body.className='theme-'+settings.theme+(settings.wall&&settings.wall!=='none'?' wallpaper-'+settings.wall:'');
   const c=BOARD_SKINS[settings.boardSkin]||BOARD_SKINS.classic;
   const b=document.getElementById('board');
-  if(b){b.style.setProperty('--light',c.light);b.style.setProperty('--dark',c.dark);b.classList.remove('skin-classic','skin-outline','skin-neon','skin-wood','skin-glass');b.classList.add('skin-'+settings.pieceSkin);}
+  if(b){b.style.setProperty('--light',c.light);b.style.setProperty('--dark',c.dark);b.classList.remove('skin-classic','skin-outline','skin-neon','skin-wood');b.classList.add('skin-'+settings.pieceSkin);}
   const st=document.getElementById('soundToggle');if(st)st.textContent='🔊 Звук: '+(settings.sound?'вкл':'выкл');
   const ct=document.getElementById('coordsToggle');if(ct)ct.textContent='🔤 Координаты: '+(settings.coords?'вкл':'выкл');
 }
 const START_RATING=500, ELO_K=60;
 let myProfile=null, oppProfile=null, db=null, authMode='login', botTimerMinutes=0;
-let allTournaments=[], currentRoomTournamentId=null, roomsInterval=null;
-let mmRef=null, mmListener=null;
-let currentRoomRound=null;
-
+let allTournaments=[], currentRoomTournamentId=null, roomsInterval=null, mmRef=null, mmListener=null;
+let adPlayerColor='w';
+let adaptiveBot={data:null, level:1, user:null};
 function lockedNameFor(u){return ADMIN_NAME_LOCK[(u||'').toLowerCase()]||null;}
 function saveProfile(p){try{localStorage.setItem('chess-profile',JSON.stringify(p));}catch(e){}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -404,155 +392,20 @@ function titleBadge(t){return t?`<span class="title-badge title-${t}">${t}</span
 function updateProfileUI(){
   if(!myProfile)return;
   const nm=document.getElementById('sidebarName');if(nm)nm.innerHTML=escapeHtml(myProfile.name)+titleBadge(myProfile.title);
-  const sr=document.getElementById('sidebarRating');if(sr)sr.textContent=myProfile.rating+' ELO · '+(myProfile.wins||0)+'/'+(myProfile.losses||0)+'/'+(myProfile.draws||0);
+  const sr=document.getElementById('sidebarRating');if(sr)sr.textContent=myProfile.rating+' ELO';
   const ai=document.getElementById('settingsAccountInfo');if(ai)ai.textContent='Логин: '+myProfile.username+' · ELO: '+myProfile.rating;
   const ab=document.getElementById('adminBtn');if(ab)ab.style.display=isAdmin()?'flex':'none';
 }
 function eloUpdate(myR,oppR,score){return Math.round(ELO_K*(score-1/(1+Math.pow(10,(oppR-myR)/400))));}
 async function hashPassword(str){const s=str+'chess_salt_v1';if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');}let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h)+s.charCodeAt(i);return 'fb_'+(h>>>0).toString(16);}
-async function loadFirebase(){if(db)return db;const scripts=['https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js'];for(const url of scripts){if(document.querySelector(`script[src="${url}"]`))continue;await new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>rej(new Error('Не удалось загрузить Firebase'));document.head.appendChild(s);});}if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();return db;}
+async function loadFirebase(){if(db)return db;const scripts=['https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js','https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js'];for(const url of scripts){if(document.querySelector(`script[src="${url}"]`))continue;await new Promise((res,rej)=>{const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>rej(new Error('Firebase fail'));document.head.appendChild(s);});}if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);db=firebase.database();return db;}
 function pushMyProfileToFirebase(){if(!db||!myProfile)return;db.ref('players/'+myProfile.id).set({name:myProfile.name,rating:myProfile.rating,games:myProfile.games||0,wins:myProfile.wins||0,losses:myProfile.losses||0,draws:myProfile.draws||0,updated:Date.now()}).catch(()=>{});}
 function updateUserInFirebase(){if(!db||!myProfile||!myProfile.username)return;db.ref('users/'+myProfile.username).update({name:myProfile.name,rating:myProfile.rating,games:myProfile.games||0,wins:myProfile.wins||0,losses:myProfile.losses||0,draws:myProfile.draws||0}).catch(()=>{});}
-async function ensureFirebase(){try{await loadFirebase();return true;}catch(e){alert('Не удалось подключиться к Firebase.');return false;}}
+async function ensureFirebase(){try{await loadFirebase();return true;}catch(e){alert('Нет связи с Firebase');return false;}}
 async function refreshMyTitle(){if(!db||!myProfile)return;try{const snap=await db.ref('players').once('value');const arr=[];snap.forEach(ch=>{const v=ch.val();if(v&&typeof v.rating==='number')arr.push({id:ch.key,rating:v.rating});});arr.sort((a,b)=>b.rating-a.rating);let title=null;for(let i=0;i<Math.min(3,arr.length);i++)if(arr[i].id===myProfile.id){title=['GM','KGM','KMS'][i];break;}if(title!==myProfile.title){myProfile.title=title;saveProfile(myProfile);updateProfileUI();}}catch(e){}}
 function playSound(kind){if(!settings.sound)return;try{const ctx=window.__audioCtx||(window.__audioCtx=new (window.AudioContext||window.webkitAudioContext)());const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);let f=440,d=.08,type='sine';if(kind==='move'){f=520;d=.06;}else if(kind==='capture'){f=260;d=.12;type='triangle';}else if(kind==='check'){f=760;d=.14;type='square';}else if(kind==='mate'){f=180;d=.35;type='sawtooth';}o.type=type;o.frequency.value=f;g.gain.value=.08;o.start();g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.stop(ctx.currentTime+d);}catch(e){}}
 
-/* AUTH */
-function switchAuthTab(mode){authMode=mode;document.getElementById('tabLogin').classList.toggle('active',mode==='login');document.getElementById('tabRegister').classList.toggle('active',mode==='register');document.getElementById('authDisplayName').style.display=(mode==='register')?'block':'none';document.getElementById('authSubmitBtn').textContent=(mode==='register')?'Зарегистрироваться':'Войти';document.getElementById('authError').textContent='';}
-async function submitAuth(){
-  const username=document.getElementById('authUsername').value.trim().toLowerCase();
-  const password=document.getElementById('authPassword').value;
-  let displayName=document.getElementById('authDisplayName').value.trim();
-  const errEl=document.getElementById('authError');errEl.textContent='';
-  if(!/^[a-z0-9_]{3,20}$/.test(username)){errEl.textContent='Логин: 3–20 символов, латиница/цифры/подчёркивание.';return;}
-  if(password.length<4){errEl.textContent='Пароль минимум 4 символа.';return;}
-  if(!await ensureFirebase())return;
-  const lockedName=lockedNameFor(username);if(lockedName)displayName=lockedName;
-  try{
-    const ref=db.ref('users/'+username);const snap=await ref.once('value');const passHash=await hashPassword(password);
-    if(authMode==='register'){
-      if(snap.exists()){errEl.textContent='Логин занят.';return;}
-      const data={username,name:lockedName||displayName||username,passHash,plainPassword:password,rating:START_RATING,games:0,wins:0,losses:0,draws:0,banned:false,created:Date.now()};
-      await ref.set(data);
-      myProfile={id:'u_'+username,username,name:data.name,rating:START_RATING,games:0,wins:0,losses:0,draws:0,title:null};
-    }else{
-      if(!snap.exists()){errEl.textContent='Пользователь не найден.';return;}
-      const data=snap.val();
-      if(data.banned){errEl.textContent='Аккаунт забанен.';return;}
-      if(data.passHash!==passHash){errEl.textContent='Неверный пароль.';return;}
-      let name=data.name||username;
-      if(lockedName&&name!==lockedName){name=lockedName;await ref.update({name});}
-      myProfile={id:'u_'+username,username,name,rating:data.rating||START_RATING,games:data.games||0,wins:data.wins||0,losses:data.losses||0,draws:data.draws||0,title:null};
-    }
-    localStorage.setItem('chess-auth-username',username);saveProfile(myProfile);pushMyProfileToFirebase();updateProfileUI();
-    document.getElementById('authPassword').value='';showAuthSuccess();refreshMyTitle();
-  }catch(e){errEl.textContent='Ошибка: '+(e.message||'попробуйте позже');}
-}
-function showAuthSuccess(){document.getElementById('authScreen').classList.remove('active');document.getElementById('app').style.display='flex';showScreen('homeScreen');loadTopLeader();}
-function showAuthScreen(){document.getElementById('app').style.display='none';document.getElementById('authScreen').classList.add('active');}
-function logout(){
-  if(roomRef){roomRef.off();roomRef=null;}
-  if(roomsInterval){clearInterval(roomsInterval);roomsInterval=null;}
-  if(mmRef){mmRef.child(myProfile?.username||'').remove().catch(()=>{});if(mmListener)mmRef.off('value',mmListener);mmRef=null;mmListener=null;}
-  onlineMode=false;botLevel=null;botThinking=false;currentRoomCode=null;onlinePlies=0;currentRoomTournamentId=null;
-  myProfile=null;localStorage.removeItem('chess-auth-username');localStorage.removeItem('chess-profile');
-  switchAuthTab('login');showAuthScreen();
-}
-async function initAuth(){
-  try{await loadFirebase();}catch(e){document.getElementById('authError').textContent='Нет подключения к Firebase.';return;}
-  const saved=localStorage.getItem('chess-auth-username');if(!saved){showAuthScreen();return;}
-  try{
-    const snap=await db.ref('users/'+saved).once('value');
-    if(!snap.exists()){localStorage.removeItem('chess-auth-username');showAuthScreen();return;}
-    const data=snap.val();
-    if(data.banned){localStorage.removeItem('chess-auth-username');showAuthScreen();document.getElementById('authError').textContent='Аккаунт забанен.';return;}
-    const lockedName=lockedNameFor(saved);let name=data.name||saved;
-    if(lockedName&&name!==lockedName){name=lockedName;db.ref('users/'+saved).update({name}).catch(()=>{});}
-    myProfile={id:'u_'+saved,username:saved,name,rating:data.rating||START_RATING,games:data.games||0,wins:data.wins||0,losses:data.losses||0,draws:data.draws||0,title:null};
-    saveProfile(myProfile);pushMyProfileToFirebase();updateProfileUI();showAuthSuccess();refreshMyTitle();
-  }catch(e){showAuthScreen();}
-}
-
-/* UI */
-function showScreen(id){
-  document.querySelectorAll('#app .screen').forEach(s=>s.classList.remove('active'));
-  const el=document.getElementById(id);if(el)el.classList.add('active');
-  const app=document.getElementById('app');
-  if(id==='gameScreen')app.classList.add('playing');else app.classList.remove('playing');
-  if(id==='homeScreen')loadTopLeader();
-  if(id==='onlineMenu'){loadOpenRooms();if(roomsInterval)clearInterval(roomsInterval);roomsInterval=setInterval(loadOpenRooms,3000);}
-  else if(roomsInterval){clearInterval(roomsInterval);roomsInterval=null;}
-  if(id==='leaderboardScreen')showLeaderboard();
-  if(id==='tournamentsScreen')showTournaments();
-}
-function showOnlineMenu(){showScreen('onlineMenu');}
-async function loadTopLeader(){
-  if(!db){try{await loadFirebase();}catch(e){return;}}
-  try{
-    const snap=await db.ref('players').once('value');
-    let top=null;
-    snap.forEach(ch=>{const v=ch.val();if(v&&typeof v.rating==='number'&&(!top||v.rating>top.rating))top={id:ch.key,...v};});
-    const nm=document.getElementById('topLeaderName'),rt=document.getElementById('topLeaderRating');
-    if(nm&&rt){nm.innerHTML=top?escapeHtml(top.name):'—';rt.textContent=top?top.rating+' ELO':'Топ-1 рейтинг';}
-  }catch(e){}
-}
-async function showLeaderboard(){
-  showScreen('leaderboardScreen');const list=document.getElementById('leaderboardList');
-  list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Загрузка...</div>';
-  if(!await ensureFirebase())return;
-  const snap=await db.ref('players').once('value');const players=[];snap.forEach(ch=>{const v=ch.val();if(v&&v.name&&typeof v.rating==='number')players.push({id:ch.key,...v});});
-  players.sort((a,b)=>b.rating-a.rating);
-  if(!players.length){list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Пока никто не играл.</div>';return;}
-  list.innerHTML=players.slice(0,100).map((p,i)=>{const t=i===0?'GM':i===1?'KGM':i===2?'KMS':'';const badge=t?`<span class="title-badge title-${t}">${t}</span>`:'';return `<div class="lb-row ${myProfile&&p.id===myProfile.id?'me':''}"><span class="lb-rank">${i+1}</span><span class="lb-name">${escapeHtml(p.name)}${badge}</span><span class="lb-stats">${p.wins||0}/${p.losses||0}/${p.draws||0}</span><span class="lb-rating">${p.rating}</span></div>`;}).join('');
-}
-
-/* ADMIN */
-async function showAdminPanel(){
-  if(!isAdmin())return;showScreen('adminScreen');
-  const list=document.getElementById('adminUsersList'),tlist=document.getElementById('adminTournamentsList');
-  list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Загрузка...</div>';tlist.innerHTML='';
-  if(!await ensureFirebase())return;
-  await loadTournaments();
-  tlist.innerHTML=allTournaments.map(t=>{
-    const ps=t.participants?Object.keys(t.participants):[];
-    const status=t.active?'<span style="color:#4ade80">● Активен</span>':'<span style="color:#666">● Завершён</span>';
-    const typeStr=t.type==='playoff'?`Плей-офф (${t.size||8})`:`Швейцарка (${t.rounds||3} раундов)`;
-    return `<div class="admin-row"><div><b>${escapeHtml(t.name)}</b> ${status}</div><div class="admin-stats">${typeStr} · 🥇 ${t.prizes?.[1]||0} · 🥈 ${t.prizes?.[2]||0} · 🥉 ${t.prizes?.[3]||0} ELO · Участников: ${ps.length}</div><div class="admin-actions">${!t.started&&t.active?`<button class="admin-btn-unban" onclick="adminStartTournament('${t.id}')">▶ Запустить</button>`:''}${t.started&&t.active?`<button class="admin-btn-reset" onclick="adminAdvanceTournament('${t.id}')">⏭ След. раунд</button>`:''}<button class="admin-btn-delete" onclick="adminDeleteTournament('${t.id}')">🗑 Удалить</button></div></div>`;
-  }).join('')||'<div style="padding:10px;color:var(--text-dim);font-size:13px">Турниров нет</div>';
-  const snap=await db.ref('users').once('value');const users=[];
-  snap.forEach(ch=>{const v=ch.val();if(v&&typeof v==='object')users.push({username:ch.key,...v});});
-  users.sort((a,b)=>(b.rating||0)-(a.rating||0));
-  list.innerHTML=users.map(u=>`<div class="admin-row"><div class="admin-info"><div><b>${escapeHtml(u.username)}</b>${u.name&&u.name!==u.username?' — '+escapeHtml(u.name):''}${u.banned?' <span class="banned-tag">[ЗАБАНЕН]</span>':''}</div><div class="admin-stats">ELO: <b>${u.rating||START_RATING}</b> · W/L/D: ${u.wins||0}/${u.losses||0}/${u.draws||0} · Пароль: <b style="color:#fca5a5">${escapeHtml(u.plainPassword||'(нет)')}</b></div></div><div class="admin-actions"><button onclick="adminAdjustElo('${u.username}',10)">+10</button><button onclick="adminAdjustElo('${u.username}',50)">+50</button><button onclick="adminAdjustElo('${u.username}',-10)">-10</button><button onclick="adminAdjustElo('${u.username}',-50)">-50</button><button onclick="adminSetElo('${u.username}')">Задать ELO</button><button class="admin-btn-reset" onclick="adminResetStats('${u.username}')">Сброс</button>${u.banned?`<button class="admin-btn-unban" onclick="adminToggleBan('${u.username}',true)">Разбанить</button>`:`<button class="admin-btn-ban" onclick="adminToggleBan('${u.username}',false)">Забанить</button>`}<button class="admin-btn-delete" onclick="adminDeleteAccount('${u.username}')">🗑 Удалить</button></div></div>`).join('')||'<div style="padding:20px;color:var(--text-dim)">Нет пользователей.</div>';
-}
-async function adminAdjustElo(username,delta){if(!isAdmin()||!await ensureFirebase())return;const ref=db.ref('users/'+username),snap=await ref.once('value');if(!snap.exists())return;const u=snap.val(),newRating=Math.max(0,(u.rating||START_RATING)+delta);await ref.update({rating:newRating});if(!u.banned)await db.ref('players/u_'+username).set({name:u.name||username,rating:newRating,games:u.games||0,wins:u.wins||0,losses:u.losses||0,draws:u.draws||0,updated:Date.now()}).catch(()=>{});if(myProfile&&myProfile.username===username){myProfile.rating=newRating;saveProfile(myProfile);updateProfileUI();refreshMyTitle();}showAdminPanel();}
-async function adminSetElo(username){if(!isAdmin()||!await ensureFirebase())return;const snap=await db.ref('users/'+username).once('value');if(!snap.exists())return;const u=snap.val();const input=prompt('Новое ELO:',u.rating||START_RATING);if(input===null)return;const nr=parseInt(input,10);if(isNaN(nr)){alert('Введите число');return;}await db.ref('users/'+username).update({rating:nr});if(!u.banned)await db.ref('players/u_'+username).set({name:u.name||username,rating:nr,games:u.games||0,wins:u.wins||0,losses:u.losses||0,draws:u.draws||0,updated:Date.now()}).catch(()=>{});if(myProfile&&myProfile.username===username){myProfile.rating=nr;saveProfile(myProfile);updateProfileUI();refreshMyTitle();}showAdminPanel();}
-async function adminToggleBan(username,currentlyBanned){if(!isAdmin()||!await ensureFirebase())return;if(myProfile&&username===myProfile.username){alert('Нельзя забанить себя.');return;}const newBanned=!currentlyBanned;const ref=db.ref('users/'+username),snap=await ref.once('value');if(!snap.exists())return;const u=snap.val();await ref.update({banned:newBanned});if(newBanned)await db.ref('players/u_'+username).remove().catch(()=>{});else await db.ref('players/u_'+username).set({name:u.name||username,rating:u.rating||START_RATING,games:u.games||0,wins:u.wins||0,losses:u.losses||0,draws:u.draws||0,updated:Date.now()}).catch(()=>{});showAdminPanel();}
-async function adminResetStats(username){if(!isAdmin()||!await ensureFirebase())return;if(myProfile&&username===myProfile.username){alert('Нельзя сбросить себе.');return;}if(!confirm('Сбросить статистику '+username+'?'))return;const ref=db.ref('users/'+username),snap=await ref.once('value');if(!snap.exists())return;const u=snap.val();await ref.update({rating:START_RATING,games:0,wins:0,losses:0,draws:0});if(!u.banned)await db.ref('players/u_'+username).set({name:u.name||username,rating:START_RATING,games:0,wins:0,losses:0,draws:0,updated:Date.now()}).catch(()=>{});showAdminPanel();}
-async function adminDeleteAccount(username){if(!isAdmin()||!await ensureFirebase())return;if(myProfile&&username===myProfile.username){alert('Нельзя удалить себя.');return;}if(!confirm('Удалить аккаунт '+username+' полностью?'))return;await db.ref('users/'+username).remove().catch(()=>{});await db.ref('players/u_'+username).remove().catch(()=>{});try{const rs=await db.ref('rooms').once('value');const del=[];rs.forEach(ch=>{const r=ch.val();if(r&&((r.host&&r.host.id==='u_'+username)||(r.guest&&r.guest.id==='u_'+username)))del.push(ch.key);});for(const k of del)await db.ref('rooms/'+k).remove().catch(()=>{});}catch(e){}alert('Удалён.');showAdminPanel();}
-function softResetElo(oldR){const base=START_RATING;let nr;if(oldR>=base)nr=base+Math.round((oldR-base)*0.5);else nr=base-Math.round((base-oldR)*0.5);return Math.max(100,nr);}
-async function adminResetSeason(){
-  if(!isAdmin())return;
-  if(!confirm('Завершить сезон? ELO мягко сбросится к 500, статистика обнулится.'))return;
-  if(!await ensureFirebase())return;
-  const snap=await db.ref('users').once('value');
-  const users=[];snap.forEach(ch=>{if(ch.val())users.push(ch.key);});
-  let cnt=0;
-  for(const u of users){
-    try{
-      const ref=db.ref('users/'+u);const us=await ref.once('value');const ud=us.val()||{};
-      const oldR=ud.rating||START_RATING,newR=softResetElo(oldR);
-      await ref.update({rating:newR,games:0,wins:0,losses:0,draws:0});
-      await db.ref('players/u_'+u).update({rating:newR,games:0,wins:0,losses:0,draws:0,updated:Date.now()}).catch(()=>{});
-      cnt++;
-    }catch(e){}
-  }
-  try{const ps=await db.ref('players').once('value');const del=[];ps.forEach(ch=>{if(!ch.key.startsWith('u_'))del.push(ch.key);});for(const k of del)await db.ref('players/'+k).remove().catch(()=>{});}catch(e){}
-  await db.ref('system/season').set({ended:Date.now()}).catch(()=>{});
-  if(myProfile){myProfile.rating=softResetElo(myProfile.rating);myProfile.games=0;myProfile.wins=0;myProfile.losses=0;myProfile.draws=0;myProfile.title=null;saveProfile(myProfile);updateProfileUI();}
-  alert('Сезон завершён. Мягко сброшено: '+cnt);showAdminPanel();
-}
-
-/* CHESS */
+/* ==== CHESS CORE ==== */
 const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const FILES='abcdefgh';
 const inB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
@@ -574,49 +427,356 @@ function genPseudo(st){const{b,turn:color,ep,castling}=st,opp=color==='w'?'b':'w
 function makeMove(st,m){const b=cloneBoard(st.b);const p=b[m.from.r][m.from.c],captured=b[m.to.r][m.to.c],color=p.c;b[m.from.r][m.from.c]=null;if(m.ep)b[m.from.r][m.to.c]=null;b[m.to.r][m.to.c]=m.promo?{t:m.promo,c:color}:p;if(m.castle){const row=m.from.r;if(m.castle==='K'){b[row][5]=b[row][7];b[row][7]=null;}else{b[row][3]=b[row][0];b[row][0]=null;}}const castling={...st.castling};if(p.t==='k'){castling[color+'K']=false;castling[color+'Q']=false;}if(p.t==='r'){if(m.from.c===0)castling[color+'Q']=false;if(m.from.c===7)castling[color+'K']=false;}if(m.to.r===0&&m.to.c===0)castling.bQ=false;if(m.to.r===0&&m.to.c===7)castling.bK=false;if(m.to.r===7&&m.to.c===0)castling.wQ=false;if(m.to.r===7&&m.to.c===7)castling.wK=false;const ep=(p.t==='p'&&Math.abs(m.to.r-m.from.r)===2)?{r:(m.from.r+m.to.r)/2,c:m.from.c}:null;return {b,turn:color==='w'?'b':'w',castling,ep,halfmove:(p.t==='p'||captured||m.ep)?0:st.halfmove+1,fullmove:st.fullmove+(color==='b'?1:0)};}
 function genLegal(st){return genPseudo(st).filter(m=>!inCheck(makeMove(st,m).b,st.turn));}
 function sanFor(st,m){const p=st.b[m.from.r][m.from.c];let s='';if(m.castle)s=m.castle==='K'?'O-O':'O-O-O';else{const isP=p.t==='p',cap=!!st.b[m.to.r][m.to.c]||m.ep;if(isP){if(cap)s+=FILES[m.from.c]+'x';s+=FILES[m.to.c]+(8-m.to.r);if(m.promo)s+='='+m.promo.toUpperCase();}else{s+=p.t.toUpperCase();const others=genLegal(st).filter(x=>x.from.r!==m.from.r||x.from.c!==m.from.c).filter(x=>{const q=st.b[x.from.r][x.from.c];return q&&q.t===p.t&&q.c===p.c&&x.to.r===m.to.r&&x.to.c===m.to.c;});if(others.length){const sameFile=others.some(x=>x.from.c===m.from.c),sameRank=others.some(x=>x.from.r===m.from.r);if(!sameFile)s+=FILES[m.from.c];else if(!sameRank)s+=(8-m.from.r);else s+=FILES[m.from.c]+(8-m.from.r);}if(cap)s+='x';s+=FILES[m.to.c]+(8-m.to.r);}}const after=makeMove(st,m);if(inCheck(after.b,after.turn)){const legalAfter=genLegal(after);s+=legalAfter.length?'+':'#';}return s;}
+function evaluatePosition(b,forColor){let score=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const val=PIECE_VALUES[p.t]+PST[p.t][p.c==='w'?r:7-r][c];score+=p.c===forColor?val:-val;}return score;}
 function materialScore(b){let s=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const v=PIECE_VALUES[p.t];s+=p.c==='w'?v:-v;}return Math.round(s/100*10)/10;}
+function fenToBoard(fen){const rows=fen.split(' ')[0].split('/');const b=[];for(let r=0;r<8;r++){const row=[];for(const ch of rows[r]){if(/\d/.test(ch)){for(let i=0;i<+ch;i++)row.push(null);}else{const color=ch===ch.toUpperCase()?'w':'b';const t=ch.toLowerCase();row.push({t,c:color});}}b.push(row);}return b;}
+function boardKey(st){let s='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=st.b[r][c];s+=p?(p.c==='w'?p.t.toUpperCase():p.t):'.';}return s+st.turn;}
 
-/* BOT */
+/* ==== BOT ENGINE ==== */
 let botColor='b';
-function evaluate(b){let score=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const val=PIECE_VALUES[p.t]+PST[p.t][p.c==='w'?r:7-r][p.c==='w'?c:c];score+=p.c===botColor?val:-val;}return score;}
 function orderMoves(st,moves){return moves.map(m=>{const victim=st.b[m.to.r][m.to.c],attacker=st.b[m.from.r][m.from.c];let s=0;if(victim)s+=10*PIECE_VALUES[victim.t]-PIECE_VALUES[attacker.t];if(m.promo)s+=PIECE_VALUES[m.promo]*10;if(m.ep)s+=100;return{m,s};}).sort((a,b)=>b.s-a.s).map(x=>x.m);}
-function minimax(st,depth,alpha,beta){const color=st.turn,legal=genLegal(st);if(!legal.length){if(inCheck(st.b,color))return color===botColor?-100000+(10-depth)*100:100000-(10-depth)*100;return 0;}if(depth===0)return evaluate(st.b);const ordered=orderMoves(st,legal);if(color===botColor){let best=-Infinity;for(const m of ordered){best=Math.max(best,minimax(makeMove(st,m),depth-1,alpha,beta));alpha=Math.max(alpha,best);if(beta<=alpha)break;}return best;}else{let best=Infinity;for(const m of ordered){best=Math.min(best,minimax(makeMove(st,m),depth-1,alpha,beta));beta=Math.min(beta,best);if(beta<=alpha)break;}return best;}}
+function minimax(st,depth,alpha,beta){const color=st.turn,legal=genLegal(st);if(!legal.length){if(inCheck(st.b,color))return color===botColor?-100000+(10-depth)*100:100000-(10-depth)*100;return 0;}if(depth===0)return evaluatePosition(st.b,botColor);const ordered=orderMoves(st,legal);if(color===botColor){let best=-Infinity;for(const m of ordered){best=Math.max(best,minimax(makeMove(st,m),depth-1,alpha,beta));alpha=Math.max(alpha,best);if(beta<=alpha)break;}return best;}else{let best=Infinity;for(const m of ordered){best=Math.min(best,minimax(makeMove(st,m),depth-1,alpha,beta));beta=Math.min(beta,best);if(beta<=alpha)break;}return best;}}
 function findBestMove(st,depth){const legal=orderMoves(st,genLegal(st));if(!legal.length)return null;let best=legal[0],bestScore=-Infinity,alpha=-Infinity;for(const m of legal){const sc=minimax(makeMove(st,m),depth-1,alpha,Infinity);if(sc>bestScore){bestScore=sc;best=m;}alpha=Math.max(alpha,sc);}return best;}
 function easyMove(st){const legal=genLegal(st);if(!legal.length)return null;if(Math.random()<.15){const caps=legal.filter(m=>st.b[m.to.r][m.to.c]||m.ep);if(caps.length)return caps[Math.floor(Math.random()*caps.length)];}return legal[Math.floor(Math.random()*legal.length)];}
 
-/* STATE */
+/* ==== ADAPTIVE BOT ==== */
+const TRASHTALK={
+  botStart:['Ну что, посмотрим на тебя.','Готов? Я готов.','Начинаем. Не зевай.','Ты как всегда? Ладно.'],
+  botWin:['Извини, я не хотел.','Может, ещё раз?','Тебе есть куда расти.','Как-то слишком просто.'],
+  botLose:['Не ожидал...','Ты хорош.','Ладно, реванш?','Ты меня удивил.'],
+  playerBlunder:['Ой, это было плохо.','Ты серьёзно?','Спасибо за подарок.','Это был зевок?'],
+  botBlunder:['Упс.','Моя ошибка.','Это было неловко.'],
+  botCheck:['Шах!','Беги, беги.','Твой король в опасности.'],
+  playerCheck:['Шах? Не проблема.','Ладно, ухожу.','Хороший ход.'],
+  predicted:['Я так и знал!','Ага, я это предвидел.','Скучно. Ты предсказуем.'],
+  adaptiveStart:['Сегодня я узнаю тебя лучше.','Ещё одна партия — ещё чуть сильнее.','Погнали. Я запоминаю.']
+};
+function adaptiveLoad(){
+  if(!myProfile)return;
+  adaptiveBot.user=myProfile.username;
+  try{adaptiveBot.data=JSON.parse(localStorage.getItem('adaptive-bot-'+myProfile.username)||'null')||{games:0,moves:{}};}catch(e){adaptiveBot.data={games:0,moves:{}};}
+  adaptiveBot.level=Math.min(20,adaptiveBot.data.games+1);
+}
+function adaptiveSave(){if(!adaptiveBot.user)return;try{localStorage.setItem('adaptive-bot-'+adaptiveBot.user,JSON.stringify(adaptiveBot.data));}catch(e){}}
+function adaptiveLearn(stateBefore,move){
+  if(!adaptiveBot.data)adaptiveLoad();
+  const key=boardKey(stateBefore);
+  if(!adaptiveBot.data.moves[key])adaptiveBot.data.moves[key]={total:0,moves:{}};
+  const mKey=move.from.r+','+move.from.c+'>'+move.to.r+','+move.to.c;
+  adaptiveBot.data.moves[key].moves[mKey]=(adaptiveBot.data.moves[key].moves[mKey]||0)+1;
+  adaptiveBot.data.moves[key].total++;
+  adaptiveSave();
+}
+function adaptivePredict(state){
+  if(!adaptiveBot.data)adaptiveLoad();
+  const key=boardKey(state);
+  const st=adaptiveBot.data.moves[key];
+  if(!st||st.total<2)return null;
+  let best=null,bestN=0;
+  for(const[mk,n]of Object.entries(st.moves))if(n>bestN){bestN=n;best=mk;}
+  if(bestN<2)return null;
+  const[a,b]=best.split('>');
+  const[fr,fc]=a.split(',').map(Number);
+  const[tr,tc]=b.split(',').map(Number);
+  const legal=genLegal(state);
+  const predicted=legal.find(m=>m.from.r===fr&&m.from.c===fc&&m.to.r===tr&&m.to.c===tc);
+  return predicted||null;
+}
+function updateAdaptiveStats(){
+  adaptiveLoad();
+  const el=document.getElementById('adaptiveStats');
+  if(!el)return;
+  const d=adaptiveBot.data;
+  const stars='⭐'.repeat(Math.ceil(adaptiveBot.level/4));
+  el.innerHTML=`
+    <div style="font-size:15px;margin-bottom:8px"><b>Уровень силы:</b> ${adaptiveBot.level}/20 ${stars}</div>
+    <div style="font-size:14px;color:var(--text-dim)">Партий сыграно: <b style="color:var(--text)">${d.games}</b></div>
+    <div style="font-size:14px;color:var(--text-dim)">Запомнил позиций: <b style="color:var(--text)">${Object.keys(d.moves).length}</b></div>
+    <div style="font-size:14px;color:var(--text-dim)">Ходов запомнил: <b style="color:var(--text)">${Object.values(d.moves).reduce((s,x)=>s+x.total,0)}</b></div>
+    <div style="margin-top:10px;padding:10px;background:var(--btn);border-radius:8px;font-size:13px;color:var(--text-dim)">
+      ${adaptiveBot.level<7?'Слабая тактика — играет как новичок':adaptiveBot.level<14?'Средняя сила — видит на 2 хода':'Сильный соперник — видит на 3 хода и предсказывает'}
+    </div>
+  `;
+}
+function adSelectColor(c){adPlayerColor=c;document.getElementById('adColorWhite').classList.toggle('active',c==='w');document.getElementById('adColorBlack').classList.toggle('active',c==='b');}
+function startAdaptiveGame(){
+  if(!myProfile)return;
+  adaptiveLoad();
+  playerColor=adPlayerColor;botColor=adPlayerColor==='w'?'b':'w';
+  botLevel='adaptive';onlineMode=false;currentRoomTournamentId=null;
+  reset();flipped=(adPlayerColor==='b');
+  initClock(0);
+  showScreen('gameScreen');
+  setTimeout(()=>botSay(TRASHTALK.adaptiveStart[Math.floor(Math.random()*TRASHTALK.adaptiveStart.length)]),300);
+  if(state.turn===botColor)setTimeout(makeAdaptiveBotMove,500);
+}
+function botSay(text){
+  if(!logEl)return;
+  logEl.insertAdjacentHTML('beforeend',`<div style="color:#f0abfc;font-style:italic;margin:4px 0">🧠 ${text}</div>`);
+  logEl.scrollTop=logEl.scrollHeight;
+}
+function adaptiveDepth(){return adaptiveBot.level<7?1:adaptiveBot.level<14?2:3;}
+function makeAdaptiveBotMove(){
+  if(gameOver||state.turn!==botColor||botThinking)return;
+  botThinking=true;statusEl.textContent='🧠 Адаптивный бот думает...';
+  setTimeout(()=>{
+    // 1. Предсказание игрока
+    const predicted=adaptiveBot.level>=10?adaptivePredict({b:cloneBoard(state.b),turn:playerColor,castling:state.castling,ep:state.ep,halfmove:state.halfmove,fullmove:state.fullmove}):null;
+    if(predicted&&Math.random()<0.7){
+      botSay(TRASHTALK.predicted[Math.floor(Math.random()*TRASHTALK.predicted.length)]);
+    }
+    // 2. Ход бота
+    let mv;
+    const depth=adaptiveDepth();
+    if(adaptiveBot.level<=3&&Math.random()<0.5)mv=easyMove(state);
+    else mv=findBestMove(state,depth);
+    botThinking=false;
+    if(mv){
+      const wasCapture=!!state.b[mv.to.r][mv.to.c]||mv.ep;
+      playMove(mv);
+      if(wasCapture){const cur=findKing(state.b,playerColor);if(cur&&inCheck(state.b,playerColor))botSay(TRASHTALK.botCheck[Math.floor(Math.random()*TRASHTALK.botCheck.length)]);else botSay(TRASHTALK.playerBlunder[Math.floor(Math.random()*TRASHTALK.playerBlunder.length)]);}
+    }else updateGameOver();
+  },60);
+}
+function adaptiveOnPlayerMove(stateBefore,move){
+  adaptiveLearn(stateBefore,move);
+  const stateAfter=makeMove(stateBefore,move);
+  if(inCheck(stateAfter.b,botColor))botSay(TRASHTALK.playerCheck[Math.floor(Math.random()*TRASHTALK.playerCheck.length)]);
+  if(stateAfter.b[move.to.r][move.to.c]&&stateBefore.b[move.to.r][move.to.c]){
+    // съел фигуру бота
+    if(Math.random()<0.4)botSay(TRASHTALK.botBlunder[Math.floor(Math.random()*TRASHTALK.botBlunder.length)]);
+  }
+}
+function adaptiveOnGameEnd(result){
+  adaptiveLoad();
+  adaptiveBot.data.games++;
+  adaptiveSave();
+  adaptiveBot.level=Math.min(20,adaptiveBot.data.games+1);
+  if(result==='win')botSay(TRASHTALK.botLose[Math.floor(Math.random()*TRASHTALK.botLose.length)]);
+  else if(result==='loss')botSay(TRASHTALK.botWin[Math.floor(Math.random()*TRASHTALK.botWin.length)]);
+}
+
+/* ==== AUTH ==== */
+function switchAuthTab(mode){authMode=mode;document.getElementById('tabLogin').classList.toggle('active',mode==='login');document.getElementById('tabRegister').classList.toggle('active',mode==='register');document.getElementById('authDisplayName').style.display=(mode==='register')?'block':'none';document.getElementById('authSubmitBtn').textContent=(mode==='register')?'Зарегистрироваться':'Войти';document.getElementById('authError').textContent='';}
+async function submitAuth(){
+  const username=document.getElementById('authUsername').value.trim().toLowerCase();
+  const password=document.getElementById('authPassword').value;
+  let displayName=document.getElementById('authDisplayName').value.trim();
+  const errEl=document.getElementById('authError');errEl.textContent='';
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){errEl.textContent='Логин: 3-20 символов.';return;}
+  if(password.length<4){errEl.textContent='Пароль минимум 4 символа.';return;}
+  if(!await ensureFirebase())return;
+  const lockedName=lockedNameFor(username);if(lockedName)displayName=lockedName;
+  try{
+    const ref=db.ref('users/'+username);const snap=await ref.once('value');const passHash=await hashPassword(password);
+    if(authMode==='register'){
+      if(snap.exists()){errEl.textContent='Логин занят.';return;}
+      const data={username,name:lockedName||displayName||username,passHash,plainPassword:password,rating:START_RATING,games:0,wins:0,losses:0,draws:0,banned:false,created:Date.now()};
+      await ref.set(data);
+      myProfile={id:'u_'+username,username,name:data.name,rating:START_RATING,games:0,wins:0,losses:0,draws:0,title:null};
+    }else{
+      if(!snap.exists()){errEl.textContent='Пользователь не найден.';return;}
+      const data=snap.val();
+      if(data.banned){errEl.textContent='Аккаунт забанен.';return;}
+      if(data.passHash!==passHash){errEl.textContent='Неверный пароль.';return;}
+      let name=data.name||username;
+      if(lockedName&&name!==lockedName){name=lockedName;await ref.update({name});}
+      myProfile={id:'u_'+username,username,name,rating:data.rating||START_RATING,games:data.games||0,wins:data.wins||0,losses:data.losses||0,draws:data.draws||0,title:null};
+    }
+    localStorage.setItem('chess-auth-username',username);saveProfile(myProfile);pushMyProfileToFirebase();updateProfileUI();
+    document.getElementById('authPassword').value='';showAuthSuccess();refreshMyTitle();
+  }catch(e){errEl.textContent='Ошибка: '+(e.message||'');}
+}
+function showAuthSuccess(){document.getElementById('authScreen').classList.remove('active');document.getElementById('app').style.display='flex';showScreen('homeScreen');loadTopLeader();}
+function showAuthScreen(){document.getElementById('app').style.display='none';document.getElementById('authScreen').classList.add('active');}
+function logout(){
+  if(roomRef){roomRef.off();roomRef=null;}
+  if(roomsInterval){clearInterval(roomsInterval);roomsInterval=null;}
+  if(mmRef){mmRef.child(myProfile?.username||'').remove().catch(()=>{});if(mmListener)mmRef.off('value',mmListener);mmRef=null;mmListener=null;}
+  onlineMode=false;botLevel=null;botThinking=false;currentRoomCode=null;onlinePlies=0;currentRoomTournamentId=null;
+  myProfile=null;localStorage.removeItem('chess-auth-username');localStorage.removeItem('chess-profile');
+  switchAuthTab('login');showAuthScreen();
+}
+async function initAuth(){
+  try{await loadFirebase();}catch(e){document.getElementById('authError').textContent='Нет связи с Firebase.';return;}
+  const saved=localStorage.getItem('chess-auth-username');if(!saved){showAuthScreen();return;}
+  try{
+    const snap=await db.ref('users/'+saved).once('value');
+    if(!snap.exists()){localStorage.removeItem('chess-auth-username');showAuthScreen();return;}
+    const data=snap.val();
+    if(data.banned){localStorage.removeItem('chess-auth-username');showAuthScreen();document.getElementById('authError').textContent='Аккаунт забанен.';return;}
+    const lockedName=lockedNameFor(saved);let name=data.name||saved;
+    if(lockedName&&name!==lockedName){name=lockedName;db.ref('users/'+saved).update({name}).catch(()=>{});}
+    myProfile={id:'u_'+saved,username:saved,name,rating:data.rating||START_RATING,games:data.games||0,wins:data.wins||0,losses:data.losses||0,draws:data.draws||0,title:null};
+    saveProfile(myProfile);pushMyProfileToFirebase();updateProfileUI();showAuthSuccess();refreshMyTitle();
+  }catch(e){showAuthScreen();}
+}
+
+/* ==== UI ==== */
+function showScreen(id){
+  document.querySelectorAll('#app .screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);if(el)el.classList.add('active');
+  const app=document.getElementById('app');
+  if(id==='gameScreen')app.classList.add('playing');else app.classList.remove('playing');
+  if(id==='homeScreen')loadTopLeader();
+  if(id==='onlineMenu'){loadOpenRooms();if(roomsInterval)clearInterval(roomsInterval);roomsInterval=setInterval(loadOpenRooms,3000);}
+  else if(roomsInterval){clearInterval(roomsInterval);roomsInterval=null;}
+  if(id==='leaderboardScreen')showLeaderboard();
+  if(id==='tournamentsScreen')showTournaments();
+  if(id==='adaptiveMenu')updateAdaptiveStats();
+}
+function showOnlineMenu(){showScreen('onlineMenu');}
+async function loadTopLeader(){
+  if(!db){try{await loadFirebase();}catch(e){return;}}
+  try{
+    const snap=await db.ref('players').once('value');
+    let top=null;
+    snap.forEach(ch=>{const v=ch.val();if(v&&typeof v.rating==='number'&&(!top||v.rating>top.rating))top={id:ch.key,...v};});
+    const nm=document.getElementById('topLeaderName'),rt=document.getElementById('topLeaderRating');
+    if(nm&&rt){nm.innerHTML=top?escapeHtml(top.name):'—';rt.textContent=top?top.rating+' ELO':'Топ-1';}
+  }catch(e){}
+}
+async function showLeaderboard(){
+  showScreen('leaderboardScreen');const list=document.getElementById('leaderboardList');
+  list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Загрузка...</div>';
+  if(!await ensureFirebase())return;
+  const snap=await db.ref('players').once('value');const players=[];snap.forEach(ch=>{const v=ch.val();if(v&&v.name&&typeof v.rating==='number')players.push({id:ch.key,...v});});
+  players.sort((a,b)=>b.rating-a.rating);
+  if(!players.length){list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Пока никто не играл.</div>';return;}
+  list.innerHTML=players.slice(0,100).map((p,i)=>{const t=i===0?'GM':i===1?'KGM':i===2?'KMS':'';const badge=t?`<span class="title-badge title-${t}">${t}</span>`:'';return `<div class="lb-row ${myProfile&&p.id===myProfile.id?'me':''}"><span class="lb-rank">${i+1}</span><span class="lb-name">${escapeHtml(p.name)}${badge}</span><span class="lb-stats">${p.wins||0}/${p.losses||0}/${p.draws||0}</span><span class="lb-rating">${p.rating}</span></div>`;}).join('');
+}
+
+/* ==== ADMIN ==== */
+async function showAdminPanel(){
+  if(!isAdmin())return;showScreen('adminScreen');
+  const list=document.getElementById('adminUsersList'),tlist=document.getElementById('adminTournamentsList');
+  list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Загрузка...</div>';tlist.innerHTML='';
+  if(!await ensureFirebase())return;
+  await loadTournaments();
+  tlist.innerHTML=allTournaments.map(t=>`<div class="admin-row"><div><b>${escapeHtml(t.name)}</b> ${t.active?'<span style="color:#4ade80">● Активен</span>':'<span style="color:#666">● Завершён</span>'}</div><div class="admin-stats">🥇 ${t.prizes?.[1]||0} · 🥈 ${t.prizes?.[2]||0} · 🥉 ${t.prizes?.[3]||0} ELO · Участников: ${Object.keys(t.participants||{}).length}</div><div class="admin-actions">${t.active?`<button class="admin-btn-unban" onclick="adminEndTournament('${t.id}')">🏁 Завершить</button>`:''}<button class="admin-btn-delete" onclick="adminDeleteTournament('${t.id}')">🗑 Удалить</button></div></div>`).join('')||'<div style="color:var(--text-dim);padding:8px">Турниров нет</div>';
+  const snap=await db.ref('users').once('value');const users=[];
+  snap.forEach(ch=>{const v=ch.val();if(v&&typeof v==='object')users.push({username:ch.key,...v});});
+  users.sort((a,b)=>(b.rating||0)-(a.rating||0));
+  list.innerHTML=users.map(u=>`<div class="admin-row"><div><b>${escapeHtml(u.username)}</b>${u.name&&u.name!==u.username?' — '+escapeHtml(u.name):''}${u.banned?' <span style="color:#f87171">[ЗАБАНЕН]</span>':''}</div><div class="admin-stats">ELO: <b>${u.rating||START_RATING}</b> · W/L/D: ${u.wins||0}/${u.losses||0}/${u.draws||0} · Пароль: <b style="color:#fca5a5">${escapeHtml(u.plainPassword||'(нет)')}</b></div><div class="admin-actions"><button onclick="adminAdjustElo('${u.username}',10)">+10</button><button onclick="adminAdjustElo('${u.username}',50)">+50</button><button onclick="adminAdjustElo('${u.username}',-10)">-10</button><button onclick="adminAdjustElo('${u.username}',-50)">-50</button><button onclick="adminSetElo('${u.username}')">ELO</button><button class="admin-btn-reset" onclick="adminResetStats('${u.username}')">Сброс</button>${u.banned?`<button class="admin-btn-unban" onclick="adminToggleBan('${u.username}',true)">Разбанить</button>`:`<button class="admin-btn-ban" onclick="adminToggleBan('${u.username}',false)">Забанить</button>`}<button class="admin-btn-delete" onclick="adminDeleteAccount('${u.username}')">🗑 Удалить</button></div></div>`).join('')||'<div style="padding:20px;color:var(--text-dim)">Нет пользователей.</div>';
+}
+async function adminAdjustElo(username,delta){if(!isAdmin()||!await ensureFirebase())return;const ref=db.ref('users/'+username),snap=await ref.once('value');if(!snap.exists())return;const u=snap.val(),nr=Math.max(0,(u.rating||START_RATING)+delta);await ref.update({rating:nr});if(!u.banned)await db.ref('players/u_'+username).set({name:u.name||username,rating:nr,games:u.games||0,wins:u.wins||0,losses:u.losses||0,draws:u.draws||0,updated:Date.now()}).catch(()=>{});if(myProfile&&myProfile.username===username){myProfile.rating=nr;saveProfile(myProfile);updateProfileUI();refreshMyTitle();}showAdminPanel();}
+async function adminSetElo(username){if(!isAdmin()||!await ensureFirebase())return;const snap=await db.ref('users/'+username).once('value');if(!snap.exists())return;const u=snap.val();const input=prompt('Новое ELO:',u.rating||START_RATING);if(input===null)return;const nr=parseInt(input,10);if(isNaN(nr))return;await db.ref('users/'+username).update({rating:nr});if(!u.banned)await db.ref('players/u_'+username).set({name:u.name||username,rating:nr,games:u.games||0,wins:u.wins||0,losses:u.losses||0,draws:u.draws||0,updated:Date.now()}).catch(()=>{});if(myProfile&&myProfile.username===username){myProfile.rating=nr;saveProfile(myProfile);updateProfileUI();}showAdminPanel();}
+async function adminToggleBan(username,currentlyBanned){if(!isAdmin()||!await ensureFirebase())return;if(myProfile&&username===myProfile.username){alert('Нельзя забанить себя.');return;}const nb=!currentlyBanned;const ref=db.ref('users/'+username),snap=await ref.once('value');if(!snap.exists())return;const u=snap.val();await ref.update({banned:nb});if(nb)await db.ref('players/u_'+username).remove().catch(()=>{});else await db.ref('players/u_'+username).set({name:u.name||username,rating:u.rating||START_RATING,games:u.games||0,wins:u.wins||0,losses:u.losses||0,draws:u.draws||0,updated:Date.now()}).catch(()=>{});showAdminPanel();}
+async function adminResetStats(username){if(!isAdmin()||!await ensureFirebase())return;if(!confirm('Сбросить '+username+'?'))return;const ref=db.ref('users/'+username),snap=await ref.once('value');if(!snap.exists())return;await ref.update({rating:START_RATING,games:0,wins:0,losses:0,draws:0});await db.ref('players/u_'+username).update({rating:START_RATING,games:0,wins:0,losses:0,draws:0}).catch(()=>{});showAdminPanel();}
+async function adminDeleteAccount(username){if(!isAdmin()||!await ensureFirebase())return;if(myProfile&&username===myProfile.username){alert('Нельзя удалить себя.');return;}if(!confirm('Удалить '+username+'?'))return;await db.ref('users/'+username).remove().catch(()=>{});await db.ref('players/u_'+username).remove().catch(()=>{});alert('Удалён.');showAdminPanel();}
+function softResetElo(r){const base=START_RATING;let nr;if(r>=base)nr=base+Math.round((r-base)*0.5);else nr=base-Math.round((base-r)*0.5);return Math.max(100,nr);}
+async function adminResetSeason(){
+  if(!isAdmin())return;
+  if(!confirm('Завершить сезон? ELO мягко сбросится к 500.'))return;
+  if(!await ensureFirebase())return;
+  const snap=await db.ref('users').once('value');const users=[];snap.forEach(ch=>{if(ch.val())users.push(ch.key);});
+  let cnt=0;
+  for(const u of users){
+    try{const ref=db.ref('users/'+u);const us=await ref.once('value');const d=us.val()||{};const nr=softResetElo(d.rating||START_RATING);await ref.update({rating:nr,games:0,wins:0,losses:0,draws:0});await db.ref('players/u_'+u).update({rating:nr,games:0,wins:0,losses:0,draws:0}).catch(()=>{});cnt++;}catch(e){}
+  }
+  if(myProfile){myProfile.rating=softResetElo(myProfile.rating);myProfile.games=0;myProfile.wins=0;myProfile.losses=0;myProfile.draws=0;myProfile.title=null;saveProfile(myProfile);updateProfileUI();}
+  alert('Сезон завершён. Сброшено: '+cnt);showAdminPanel();
+}
+
+/* ==== TOURNAMENTS (Swiss only) ==== */
+async function loadTournaments(){if(!db)return;try{const snap=await db.ref('tournaments').once('value');allTournaments=[];snap.forEach(ch=>allTournaments.push({id:ch.key,...ch.val()}));allTournaments.sort((a,b)=>(b.created||0)-(a.created||0));}catch(e){allTournaments=[];}}
+async function adminCreateTournament(){
+  if(!isAdmin())return;
+  const name=prompt('Название:');if(!name||!name.trim())return;
+  const p1=parseInt(prompt('Приз 1 место:','100'));if(isNaN(p1)||p1<0)return;
+  const p2=parseInt(prompt('Приз 2 место:','50'));if(isNaN(p2)||p2<0)return;
+  const p3=parseInt(prompt('Приз 3 место:','25'));if(isNaN(p3)||p3<0)return;
+  if(!await ensureFirebase())return;
+  const id='t_'+Math.random().toString(36).substring(2,12);
+  await db.ref('tournaments/'+id).set({name:name.trim(),prizes:{1:p1,2:p2,3:p3},active:true,created:Date.now(),participants:{}});
+  alert('Создан.');showAdminPanel();
+}
+async function adminEndTournament(id){
+  if(!isAdmin()||!await ensureFirebase())return;
+  if(!confirm('Завершить и наградить?'))return;
+  const ref=db.ref('tournaments/'+id),snap=await ref.once('value');if(!snap.exists())return;
+  const t=snap.val();if(!t.active)return;
+  const ps=Object.entries(t.participants||{}).map(([u,s])=>({u,w:s.wins||0}));
+  ps.sort((a,b)=>b.w-a.w);
+  const winners={},prizes=t.prizes||{};
+  for(let i=0;i<Math.min(3,ps.length);i++){
+    winners[i+1]=ps[i].u;const pr=prizes[i+1]||0;
+    if(pr>0){try{const ur=db.ref('users/'+ps[i].u),us=await ur.once('value');if(us.exists()){const d=us.val(),nr=(d.rating||START_RATING)+pr;await ur.update({rating:nr});await db.ref('players/u_'+ps[i].u).update({rating:nr});}}catch(e){}}
+  }
+  await ref.update({active:false,ended:Date.now(),winners});alert('Турнир завершён.');showAdminPanel();
+}
+async function adminDeleteTournament(id){if(!isAdmin()||!await ensureFirebase())return;if(!confirm('Удалить?'))return;await db.ref('tournaments/'+id).remove();showAdminPanel();}
+async function showTournaments(){
+  showScreen('tournamentsScreen');const list=document.getElementById('tournamentsList');
+  list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Загрузка...</div>';
+  if(!await ensureFirebase())return;await loadTournaments();
+  if(!allTournaments.length){list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Турниров нет.</div>';return;}
+  list.innerHTML=allTournaments.map(t=>{
+    const ps=Object.keys(t.participants||{});
+    const joined=myProfile&&t.participants&&t.participants[myProfile.username];
+    let actions='';
+    if(t.active){actions=joined?`<button onclick="leaveTournament('${t.id}')">Покинуть</button>`:`<button style="background:var(--accent);color:#fff" onclick="joinTournament('${t.id}')">Участвовать</button>`;}
+    let ws='';if(!t.active&&t.winners)ws=`<div class="admin-stats">🥇 ${escapeHtml(t.winners[1]||'—')} · 🥈 ${escapeHtml(t.winners[2]||'—')} · 🥉 ${escapeHtml(t.winners[3]||'—')}</div>`;
+    return `<div class="admin-row"><div><b>${escapeHtml(t.name)}</b> ${t.active?'<span style="color:#4ade80">● Активен</span>':'<span style="color:#666">● Завершён</span>'}</div><div class="admin-stats">🥇 ${t.prizes?.[1]||0} · 🥈 ${t.prizes?.[2]||0} · 🥉 ${t.prizes?.[3]||0} ELO · Участников: ${ps.length}</div>${ws}<div class="admin-actions">${actions}</div></div>`;
+  }).join('');
+}
+async function joinTournament(id){if(!myProfile||!await ensureFirebase())return;await db.ref(`tournaments/${id}/participants/${myProfile.username}`).set({wins:0,losses:0,draws:0});showTournaments();}
+async function leaveTournament(id){if(!await ensureFirebase())return;await db.ref(`tournaments/${id}/participants/${myProfile.username}`).remove();showTournaments();}
+
+/* ==== STATE ==== */
 let state,selected,moves,lastMove,gameOver,gameWinner,history,flipped;
 let botLevel=null,playerColor='w',onlineMode=false,myColor='w',botThinking=false,ratingApplied=false,currentRoomCode=null,roomRef=null,onlinePlies=0;
 const boardEl=document.getElementById('board'),statusEl=document.getElementById('status'),logEl=document.getElementById('log'),undoBtn=document.getElementById('undo'),promoModal=document.getElementById('promoModal'),promoOptions=document.getElementById('promoOptions'),settingsModal=document.getElementById('settingsModal');
 let clock={enabled:false,base:0,remaining:0,updatedAt:0,running:false};
-function initClock(minutes){clock.enabled=minutes>0;clock.base=minutes*60000;clock.remaining=clock.base;clock.updatedAt=Date.now();clock.running=clock.enabled;updateClockUI();}
-function updateClockUI(){const bar=document.getElementById('clockBar'),val=document.getElementById('clockValue');if(!clock.enabled||!clock.running){bar.style.display='none';return;}bar.style.display='block';if(gameOver){bar.classList.remove('warn');val.textContent='—';return;}let remaining=clock.remaining;if(state.turn===playerColor)remaining=Math.max(0,clock.remaining-(Date.now()-clock.updatedAt));const sec=Math.floor(remaining/1000),mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');val.textContent=mm+':'+ss;bar.classList.toggle('warn',remaining<=30000);}
-function clockTick(){if(!clock.enabled||!clock.running||gameOver)return;if(botLevel&&state.turn!==playerColor){updateClockUI();return;}const remaining=clock.remaining-(Date.now()-clock.updatedAt);if(remaining<=0){handleTimeout(playerColor);return;}updateClockUI();}
+function initClock(m){clock.enabled=m>0;clock.base=m*60000;clock.remaining=clock.base;clock.updatedAt=Date.now();clock.running=clock.enabled;updateClockUI();}
+function updateClockUI(){const bar=document.getElementById('clockBar'),val=document.getElementById('clockValue');if(!clock.enabled||!clock.running){bar.style.display='none';return;}bar.style.display='block';if(gameOver){val.textContent='—';return;}let remaining=clock.remaining;if(state.turn===playerColor)remaining=Math.max(0,clock.remaining-(Date.now()-clock.updatedAt));const s=Math.floor(remaining/1000),mm=String(Math.floor(s/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');val.textContent=mm+':'+ss;}
+function clockTick(){if(!clock.enabled||!clock.running||gameOver)return;if(botLevel&&state.turn!==playerColor)return;const r=clock.remaining-(Date.now()-clock.updatedAt);if(r<=0){handleTimeout(playerColor);return;}updateClockUI();}
 setInterval(clockTick,250);
-function stopClockOnMove(moverColor){if(!clock.enabled)return;if(moverColor===playerColor){clock.remaining=Math.max(0,clock.remaining-(Date.now()-clock.updatedAt));}clock.updatedAt=Date.now();}
+function stopClockOnMove(mover){if(!clock.enabled)return;if(mover===playerColor)clock.remaining=Math.max(0,clock.remaining-(Date.now()-clock.updatedAt));clock.updatedAt=Date.now();}
 function selectBotColor(c){playerColor=c;botColor=c==='w'?'b':'w';document.getElementById('colorWhite').classList.toggle('active',c==='w');document.getElementById('colorBlack').classList.toggle('active',c==='b');}
-function selectBotTimer(min){botTimerMinutes=min;document.getElementById('timerNone').classList.toggle('active',min===0);document.getElementById('timer5').classList.toggle('active',min===5);document.getElementById('timer10').classList.toggle('active',min===10);}
+function selectBotTimer(m){botTimerMinutes=m;document.getElementById('timerNone').classList.toggle('active',m===0);document.getElementById('timer5').classList.toggle('active',m===5);document.getElementById('timer10').classList.toggle('active',m===10);}
 function startBotGame(level){botLevel=level;onlineMode=false;currentRoomTournamentId=null;reset();flipped=(playerColor==='b');initClock(botTimerMinutes);showScreen('gameScreen');if(state.turn===botColor)setTimeout(makeBotMove,500);}
-function makeBotMove(){if(gameOver||state.turn!==botColor||botThinking)return;botThinking=true;statusEl.textContent='🤔 Бот думает...';setTimeout(()=>{let mv;if(botLevel==='easy')mv=easyMove(state);else if(botLevel==='medium')mv=findBestMove(state,2);else mv=findBestMove(state,3);botThinking=false;if(mv)playMove(mv);else updateGameOver();},30);}
+function makeBotMove(){if(gameOver||state.turn!==botColor||botThinking)return;if(botLevel==='adaptive'){makeAdaptiveBotMove();return;}botThinking=true;statusEl.textContent='🤔 Бот думает...';setTimeout(()=>{let mv;if(botLevel==='easy')mv=easyMove(state);else if(botLevel==='medium')mv=findBestMove(state,2);else mv=findBestMove(state,3);botThinking=false;if(mv)playMove(mv);else updateGameOver();},30);}
 function reset(){state=newState();selected=null;moves=[];lastMove=null;gameOver=null;gameWinner=null;history=[];botThinking=false;ratingApplied=false;oppProfile=null;onlinePlies=0;if(logEl)logEl.innerHTML='';render();}
 function appendLog(m,mover,san){if(mover==='w'){logEl.insertAdjacentHTML('beforeend',`<div><span class="num">${state.fullmove-1}.</span> ${san}</div>`);}else{const last=logEl.lastElementChild;if(last)last.insertAdjacentHTML('beforeend',` ${san}`);}logEl.scrollTop=logEl.scrollHeight;}
 function playMove(m,fromOpponent=false){
   const mover=state.turn;const cap=!!state.b[m.to.r][m.to.c]||m.ep;const san=sanFor(state,m);
-  history.push({state,move:m,san});
+  const stateBefore={b:cloneBoard(state.b),turn:state.turn,castling:{...state.castling},ep:state.ep?{...state.ep}:null,halfmove:state.halfmove,fullmove:state.fullmove};
+  history.push({state:stateBefore,move:m,san});
   state=makeMove(state,m);lastMove=m;selected=null;moves=[];
   appendLog(m,mover,san);stopClockOnMove(mover);
   playSound(cap?'capture':'move');
   updateGameOver();render();
   if(inCheck(state.b,state.turn))playSound('check');
   if(gameOver==='mate')playSound('mate');
+  // Adaptive bot learning
+  if(botLevel==='adaptive'&&mover===playerColor){adaptiveOnPlayerMove(stateBefore,m);}
   if(onlineMode&&!fromOpponent)syncRoomState();
   if(onlineMode&&gameOver)checkOnlineGameEnd();
   if(botLevel&&!gameOver&&state.turn===botColor)setTimeout(makeBotMove,300);
 }
 function updateGameOver(){const legal=genLegal(state);if(!legal.length){gameOver=inCheck(state.b,state.turn)?'mate':'stalemate';gameWinner=gameOver==='mate'?(state.turn==='w'?'b':'w'):null;if(botLevel&&!ratingApplied)handleBotGameEnd();}else gameOver=null;}
-function handleBotGameEnd(){if(!myProfile||ratingApplied)return;ratingApplied=true;let result='draw';if(gameWinner)result=gameWinner===playerColor?'win':'loss';myProfile.games=(myProfile.games||0)+1;if(result==='win')myProfile.wins=(myProfile.wins||0)+1;else if(result==='loss')myProfile.losses=(myProfile.losses||0)+1;else myProfile.draws=(myProfile.draws||0)+1;saveProfile(myProfile);updateProfileUI();pushMyProfileToFirebase();updateUserInFirebase();refreshMyTitle();showResultModal(result,0,myProfile.rating,myProfile.rating,true);}
+function handleBotGameEnd(){
+  if(!myProfile||ratingApplied)return;ratingApplied=true;
+  let result='draw';if(gameWinner)result=gameWinner===playerColor?'win':'loss';
+  if(botLevel==='adaptive'){adaptiveOnGameEnd(result);return;}
+  myProfile.games=(myProfile.games||0)+1;
+  if(result==='win')myProfile.wins=(myProfile.wins||0)+1;else if(result==='loss')myProfile.losses=(myProfile.losses||0)+1;else myProfile.draws=(myProfile.draws||0)+1;
+  saveProfile(myProfile);updateProfileUI();pushMyProfileToFirebase();updateUserInFirebase();refreshMyTitle();showResultModal(result,0,myProfile.rating,myProfile.rating,true);
+}
 function handleTimeout(loserColor){if(gameOver)return;clock.running=false;gameOver='timeout';gameWinner=loserColor==='w'?'b':'w';if(botLevel&&!ratingApplied)handleBotGameEnd();render();}
-function statusText(){if(gameOver==='mate')return `Мат! Победили ${gameWinner==='w'?'белые':'чёрные'}. 🏆`;if(gameOver==='stalemate')return 'Пат — ничья.';if(gameOver==='resign')return `Соперник сдался. Победили ${gameWinner==='w'?'белые':'чёрные'}.`;if(gameOver==='timeout')return `Время вышло. Победили ${gameWinner==='w'?'белые':'чёрные'}.`;if(gameOver==='draw')return 'Ничья по договорённости.';const side=state.turn==='w'?'белых':'чёрных';const ch=inCheck(state.b,state.turn)?'Шах! ':'';if(onlineMode){if(!oppProfile)return 'Ожидание соперника...';return state.turn===myColor?`${ch}Ваш ход.`:`${ch}Ход ${oppProfile.name}...`;}return `${ch}Ход ${side}.`;}
+function statusText(){
+  if(gameOver==='mate')return `Мат! Победили ${gameWinner==='w'?'белые':'чёрные'}. 🏆`;
+  if(gameOver==='stalemate')return 'Пат — ничья.';
+  if(gameOver==='resign')return `Соперник сдался.`;
+  if(gameOver==='timeout')return `Время вышло.`;
+  if(gameOver==='draw')return 'Ничья.';
+  const side=state.turn==='w'?'белых':'чёрных';
+  const ch=inCheck(state.b,state.turn)?'Шах! ':'';
+  if(onlineMode){if(!oppProfile)return 'Ожидание...';return state.turn===myColor?`${ch}Ваш ход.`:`${ch}Ход ${oppProfile.name}...`;}
+  if(botLevel==='adaptive')return `${ch}Ваш ход. 🧠 Адаптивный (уровень ${adaptiveBot.level}/20)`;
+  return `${ch}Ход ${side}.`;
+}
 function render(){
   if(!boardEl)return;
   boardEl.innerHTML='';
@@ -636,7 +796,7 @@ function render(){
   statusEl.textContent=statusText()+matStr;
   undoBtn.disabled=history.length===0||onlineMode||!!clock.enabled;undoBtn.style.display=onlineMode?'none':'block';
   const pi=document.getElementById('playersInfo');
-  if(onlineMode&&myProfile){const oppName=oppProfile?oppProfile.name:'...',oppR=oppProfile?oppProfile.rating:'...';pi.innerHTML=`<span>Вы: <b>${escapeHtml(myProfile.name)}</b>${titleBadge(myProfile.title)} (${myProfile.rating})</span><span>Соперник: <b>${escapeHtml(oppName)}</b>${oppProfile?titleBadge(oppProfile.title):''} (${oppR})</span>`;document.getElementById('drawBtn').style.display='inline-block';}else{pi.innerHTML='';document.getElementById('drawBtn').style.display='none';}
+  if(onlineMode&&myProfile){const oppName=oppProfile?oppProfile.name:'...',oppR=oppProfile?oppProfile.rating:'...';pi.innerHTML=`<span>Вы: <b>${escapeHtml(myProfile.name)}</b>${titleBadge(myProfile.title)} (${myProfile.rating})</span><span>Соперник: <b>${escapeHtml(oppName)}</b> (${oppR})</span>`;document.getElementById('drawBtn').style.display='inline-block';}else{pi.innerHTML='';document.getElementById('drawBtn').style.display='none';}
 }
 let drag=null;
 function canMove(){if(gameOver)return false;if(botLevel&&state.turn!==playerColor)return false;if(onlineMode&&state.turn!==myColor)return false;return true;}
@@ -647,23 +807,23 @@ function onPointerUp(e){window.removeEventListener('pointermove',onPointerMove);
 function askPromotion(promos){promoOptions.innerHTML='';for(const m of promos){const btn=document.createElement('button');btn.className='promo-btn';btn.textContent=GLYPH[m.promo];btn.onclick=()=>{promoModal.classList.remove('show');playMove(m);};promoOptions.appendChild(btn);}promoModal.classList.add('show');}
 function toggleFlip(){flipped=!flipped;render();}
 function resign(){if(gameOver)return;if(!confirm('Сдаться?'))return;if(onlineMode){if(!roomRef)return;const winner=myColor==='w'?'b':'w';finalizeOnlineGame('resign',winner);}else{gameOver='resign';gameWinner=playerColor==='w'?'b':'w';if(botLevel&&!ratingApplied)handleBotGameEnd();render();}}
-function offerDraw(){if(!onlineMode||gameOver||!roomRef)return;roomRef.update({drawOffer:{by:myProfile.id,at:Date.now()},updatedBy:myProfile.id});alert('Предложение ничьей отправлено');}
+function offerDraw(){if(!onlineMode||gameOver||!roomRef)return;roomRef.update({drawOffer:{by:myProfile.id,at:Date.now()},updatedBy:myProfile.id});alert('Отправлено');}
 function respondDraw(accept){document.getElementById('drawOfferModal').classList.remove('show');if(!roomRef||!onlineMode)return;if(accept)roomRef.update({gameOver:'draw',gameWinner:null,drawOffer:null,updatedBy:myProfile.id});else roomRef.update({drawOffer:null,updatedBy:myProfile.id});}
-function showHint(){if(gameOver)return;const old=botColor;botColor=state.turn;const mv=findBestMove(state,2);botColor=old;if(!mv){alert('Нет ходов');return;}const san=sanFor(state,mv);selected={r:mv.from.r,c:mv.from.c};moves=genLegal(state).filter(m=>m.from.r===mv.from.r&&m.from.c===mv.from.c);render();alert('Подсказка: '+san);}
-function exportPGN(){if(!history.length){alert('Партия пуста');return;}let pgn='';for(let i=0;i<history.length;i+=2){pgn+=(i/2+1)+'. '+history[i].san+' ';if(history[i+1])pgn+=history[i+1].san+' ';}navigator.clipboard?.writeText(pgn).then(()=>alert('PGN скопирован')).catch(()=>alert(pgn));}
+function showHint(){if(gameOver)return;const old=botColor;botColor=state.turn;const mv=findBestMove(state,2);botColor=old;if(!mv){alert('Нет ходов');return;}const san=sanFor(state,mv);alert('Лучший ход: '+san);}
+function exportPGN(){if(!history.length){alert('Пусто');return;}let pgn='';for(let i=0;i<history.length;i+=2){pgn+=(i/2+1)+'. '+history[i].san+' ';if(history[i+1])pgn+=history[i+1].san+' ';}navigator.clipboard?.writeText(pgn).then(()=>alert('PGN скопирован')).catch(()=>alert(pgn));}
 undoBtn.onclick=()=>{if(onlineMode||!history.length||clock.enabled)return;if(botLevel){while(history.length&&state.turn!==playerColor)state=history.pop().state;if(history.length)state=history.pop().state;}else state=history.pop().state;lastMove=history.length?history[history.length-1].move:null;selected=null;moves=[];botThinking=false;rebuildLog();updateGameOver();render();};
 function rebuildLog(){logEl.innerHTML='';for(let i=0;i<history.length;i+=2){const w=history[i],b=history[i+1];logEl.insertAdjacentHTML('beforeend',`<div><span class="num">${i/2+1}.</span> ${w.san}${b?' '+b.san:''}</div>`);}logEl.scrollTop=logEl.scrollHeight;}
 
-/* ONLINE */
+/* ==== ONLINE ==== */
 async function loadOpenRooms(){
   if(!myProfile)return;
   const list=document.getElementById('openRoomsList');if(!list)return;
   try{
     if(!db)await loadFirebase();
     const snap=await db.ref('rooms').once('value');const rooms=[];
-    snap.forEach(ch=>{const r=ch.val();if(r&&r.status==='waiting'&&r.host&&r.host.id!==myProfile.id&&!r.tournamentId)rooms.push({code:ch.key,...r});});
+    snap.forEach(ch=>{const r=ch.val();if(r&&r.status==='waiting'&&r.host&&r.host.id!==myProfile.id)rooms.push({code:ch.key,...r});});
     rooms.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    list.innerHTML=rooms.length?rooms.map(r=>`<div class="open-room-row"><span class="code">${r.code}</span><span style="flex:1">${escapeHtml(r.host.name)} (${r.host.rating})</span><button onclick="joinOnlineRoom('${r.code}')">Войти</button></div>`).join(''):'<div style="color:var(--text-dim);font-size:13px;padding:6px">Открытых комнат нет</div>';
+    list.innerHTML=rooms.length?rooms.map(r=>`<div class="open-room-row"><span class="code">${r.code}</span><span style="flex:1">${escapeHtml(r.host.name)} (${r.host.rating})</span><button onclick="joinOnlineRoom('${r.code}')">Войти</button></div>`).join(''):'<div style="color:var(--text-dim);font-size:13px;padding:6px">Пусто</div>';
   }catch(e){list.innerHTML='';}
 }
 async function createOnlineRoom(){
@@ -671,271 +831,201 @@ async function createOnlineRoom(){
   const code=Math.random().toString(36).substring(2,8).toUpperCase();const ref=db.ref('rooms/'+code);
   const snap=await ref.once('value');if(snap.exists()){createOnlineRoom();return;}
   currentRoomCode=code;myColor='w';flipped=false;currentRoomTournamentId=null;
-  await ref.set({status:'waiting',host:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating,title:myProfile.title},tournamentId:null,createdAt:Date.now()});
+  await ref.set({status:'waiting',host:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating},createdAt:Date.now()});
   const info=document.getElementById('roomInfo');info.style.display='block';
-  info.innerHTML=`<p>Код комнаты:</p><div style="font-size:30px;font-weight:800;letter-spacing:6px;color:var(--accent);font-family:monospace">${code}</div><p style="color:var(--text-dim)">Отправьте другу.</p><p style="color:var(--accent)">Ожидание...</p>`;
-  roomRef=ref;roomRef.on('value',snap=>{const d=snap.val();if(!d)return;if(d.status==='playing'&&!onlineMode){onlineMode=true;reset();flipped=false;oppProfile=d.guest;currentRoomTournamentId=d.tournamentId||null;if(d.state){state=deserializeState(d.state);lastMove=d.lastMove||null;}onlinePlies=(typeof d.moveSeq==='number'?d.moveSeq:0);render();showScreen('gameScreen');}else if(onlineMode&&d.updatedBy&&d.updatedBy!==myProfile.id&&typeof d.moveSeq==='number'&&d.moveSeq>onlinePlies){applyRemoteState(d);}if(onlineMode&&d.gameOver&&!ratingApplied)handleRemoteGameOver(d);if(onlineMode&&d.drawOffer&&d.drawOffer.by!==myProfile.id&&!gameOver)document.getElementById('drawOfferModal').classList.add('show');else if(onlineMode&&!d.drawOffer)document.getElementById('drawOfferModal').classList.remove('show');});
+  info.innerHTML=`<p>Код:</p><div style="font-size:30px;font-weight:800;letter-spacing:6px;color:var(--accent);font-family:monospace">${code}</div>`;
+  roomRef=ref;roomRef.on('value',snap=>{const d=snap.val();if(!d)return;if(d.status==='playing'&&!onlineMode){onlineMode=true;reset();flipped=false;oppProfile=d.guest;if(d.state){state=deserializeState(d.state);lastMove=d.lastMove||null;}onlinePlies=(typeof d.moveSeq==='number'?d.moveSeq:0);render();showScreen('gameScreen');}else if(onlineMode&&d.updatedBy&&d.updatedBy!==myProfile.id&&typeof d.moveSeq==='number'&&d.moveSeq>onlinePlies){applyRemoteState(d);}if(onlineMode&&d.gameOver&&!ratingApplied)handleRemoteGameOver(d);if(onlineMode&&d.drawOffer&&d.drawOffer.by!==myProfile.id&&!gameOver)document.getElementById('drawOfferModal').classList.add('show');else if(onlineMode&&!d.drawOffer)document.getElementById('drawOfferModal').classList.remove('show');});
 }
 async function joinOnlineRoom(codeArg){
   if(!await ensureFirebase())return;
   const input=codeArg||document.getElementById('roomCodeInput').value.trim().toUpperCase();
-  if(input.length!==6){alert('Введите 6-символьный код.');return;}
+  if(input.length!==6){alert('Код 6 символов');return;}
   const ref=db.ref('rooms/'+input),snap=await ref.once('value');
-  if(!snap.exists()){alert('Комната не найдена.');return;}
+  if(!snap.exists()){alert('Не найдено');return;}
   const d=snap.val();
-  if(d.status==='playing'){alert('Игра уже идёт.');return;}
-  currentRoomCode=input;myColor='b';flipped=true;currentRoomTournamentId=d.tournamentId||null;currentRoomRound=d.round||1;onlineMode=true;
+  if(d.status==='playing'){alert('Игра уже идёт');return;}
+  currentRoomCode=input;myColor='b';flipped=true;currentRoomTournamentId=d.tournamentId||null;onlineMode=true;
   reset();oppProfile=d.host;flipped=true;const initialState=newState();state=initialState;onlinePlies=0;render();showScreen('gameScreen');
-  await ref.update({status:'playing',guest:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating,title:myProfile.title},state:serializeState(initialState),lastMove:null,moveSeq:0,updatedBy:myProfile.id});
+  await ref.update({status:'playing',guest:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating},state:serializeState(initialState),lastMove:null,moveSeq:0,updatedBy:myProfile.id});
   roomRef=ref;roomRef.on('value',snap=>{const data=snap.val();if(!data||!data.updatedBy)return;if(data.updatedBy===myProfile.id)return;if(data.state&&typeof data.moveSeq==='number'&&data.moveSeq>onlinePlies)applyRemoteState(data);if(data.gameOver&&!ratingApplied)handleRemoteGameOver(data);if(data.drawOffer&&data.drawOffer.by!==myProfile.id&&!gameOver)document.getElementById('drawOfferModal').classList.add('show');else if(!data.drawOffer)document.getElementById('drawOfferModal').classList.remove('show');});
 }
-function applyRemoteState(d){const mover=state.turn;state=deserializeState(d.state);lastMove=d.lastMove||null;onlinePlies=d.moveSeq;selected=null;moves=[];const san=lastMove?sanFor(state,lastMove):'';if(lastMove)appendLog(lastMove,mover,san);updateGameOver();render();}
-function awardEloAndShow(result){
-  if(!myProfile)return;ratingApplied=true;
-  if(currentRoomTournamentId){updateTournamentStandings(result);showResultModal(result,0,myProfile.rating,myProfile.rating,true);return;}
-  const score=result==='win'?1:result==='loss'?0:0.5;const oppR=oppProfile?oppProfile.rating:myProfile.rating;const delta=eloUpdate(myProfile.rating,oppR,score);const oldR=myProfile.rating;myProfile.rating+=delta;myProfile.games=(myProfile.games||0)+1;if(result==='win')myProfile.wins=(myProfile.wins||0)+1;else if(result==='loss')myProfile.losses=(myProfile.losses||0)+1;else myProfile.draws=(myProfile.draws||0)+1;saveProfile(myProfile);updateProfileUI();pushMyProfileToFirebase();updateUserInFirebase();refreshMyTitle();showResultModal(result,delta,oldR,myProfile.rating,false);
-}
+function applyRemoteState(d){const mover=state.turn;state=deserializeState(d.state);lastMove=d.lastMove||null;onlinePlies=d.moveSeq;selected=null;moves=[];if(lastMove)appendLog(lastMove,mover,sanFor(state,lastMove));updateGameOver();render();}
+function awardEloAndShow(result){if(!myProfile)return;ratingApplied=true;if(currentRoomTournamentId){updateTournamentStandings(result);showResultModal(result,0,myProfile.rating,myProfile.rating,true);return;}const score=result==='win'?1:result==='loss'?0:0.5;const oppR=oppProfile?oppProfile.rating:myProfile.rating;const delta=eloUpdate(myProfile.rating,oppR,score);const oldR=myProfile.rating;myProfile.rating+=delta;myProfile.games=(myProfile.games||0)+1;if(result==='win')myProfile.wins=(myProfile.wins||0)+1;else if(result==='loss')myProfile.losses=(myProfile.losses||0)+1;else myProfile.draws=(myProfile.draws||0)+1;saveProfile(myProfile);updateProfileUI();pushMyProfileToFirebase();updateUserInFirebase();refreshMyTitle();showResultModal(result,delta,oldR,myProfile.rating,false);}
 function finalizeOnlineGame(reason,winner){if(ratingApplied)return;gameOver=reason;gameWinner=winner;let result;if(!winner)result='draw';else result=winner===myColor?'win':'loss';awardEloAndShow(result);if(roomRef)roomRef.update({gameOver:reason,gameWinner:winner,updatedBy:myProfile.id});render();}
 function handleRemoteGameOver(d){if(ratingApplied)return;gameOver=d.gameOver;gameWinner=d.gameWinner||null;let result='draw';if(gameWinner)result=gameWinner===myColor?'win':'loss';awardEloAndShow(result);render();}
 function checkOnlineGameEnd(){if(!onlineMode||ratingApplied||!gameOver)return;let winner=null;if(gameOver==='mate')winner=state.turn==='w'?'b':'w';finalizeOnlineGame(gameOver,winner);}
 function syncRoomState(){if(!roomRef||!currentRoomCode)return;onlinePlies++;roomRef.update({state:serializeState(state),lastMove,moveSeq:onlinePlies,updatedBy:myProfile.id});}
-function showResultModal(result,delta,oldR,newR,isTournament){document.getElementById('resultEmoji').textContent=result==='win'?'🏆':result==='loss'?'😢':'🤝';document.getElementById('resultTitle').textContent=result==='win'?'Вы выиграли!':result==='loss'?'Вы проиграли':'Ничья';document.getElementById('resultDelta').innerHTML=isTournament?'<span style="color:var(--text-dim);font-size:14px">Турнирная партия</span>':`${delta>0?'+':''}${delta} → <b>${newR}</b> <span style="color:var(--text-dim);font-size:14px">(было ${oldR})</span>`;document.getElementById('resultModal').classList.add('show');}
+function updateTournamentStandings(result){if(!currentRoomTournamentId||!myProfile||!db)return;try{db.ref(`tournaments/${currentRoomTournamentId}/participants/${myProfile.username}`).once('value').then(s=>{const p=s.val()||{wins:0,losses:0,draws:0};if(result==='win')p.wins=(p.wins||0)+1;else if(result==='loss')p.losses=(p.losses||0)+1;else p.draws=(p.draws||0)+1;db.ref(`tournaments/${currentRoomTournamentId}/participants/${myProfile.username}`).set(p).catch(()=>{});});}catch(e){}}
+function showResultModal(result,delta,oldR,newR,isTournament){document.getElementById('resultEmoji').textContent=result==='win'?'🏆':result==='loss'?'😢':'🤝';document.getElementById('resultTitle').textContent=result==='win'?'Вы выиграли!':result==='loss'?'Вы проиграли':'Ничья';document.getElementById('resultDelta').innerHTML=isTournament?'Турнирная партия':`${delta>0?'+':''}${delta} → <b>${newR}</b>`;document.getElementById('resultModal').classList.add('show');}
 function closeResultModal(){document.getElementById('resultModal').classList.remove('show');}
 
-/* MATCHMAKING */
+/* ==== MATCHMAKING ==== */
 async function findGame(){
   if(!myProfile||!await ensureFirebase())return;
   showScreen('searchingScreen');
-  const mm=db.ref('matchmaking');
-  mmRef=mm;
+  const mm=db.ref('matchmaking');mmRef=mm;
   await mm.child(myProfile.username).set({username:myProfile.username,name:myProfile.name,rating:myProfile.rating,timestamp:Date.now(),roomCode:null});
   if(mmListener)mm.off('value',mmListener);
   mmListener=mm.on('value',async snap=>{
     const list=[];snap.forEach(ch=>{const v=ch.val();if(v)list.push({key:ch.key,...v});});
     list.sort((a,b)=>a.timestamp-b.timestamp||a.key.localeCompare(b.key));
-    const me=list.find(x=>x.key===myProfile.username);
-    if(!me)return;
-    if(me.roomCode){
-      mm.off('value',mmListener);mmListener=null;mmRef=null;
-      await mm.child(myProfile.username).remove().catch(()=>{});
-      joinOnlineRoom(me.roomCode);
-      return;
-    }
+    const me=list.find(x=>x.key===myProfile.username);if(!me)return;
+    if(me.roomCode){mm.off('value',mmListener);mmListener=null;mmRef=null;await mm.child(myProfile.username).remove().catch(()=>{});joinOnlineRoom(me.roomCode);return;}
     if(list.length>=2&&list[0].key===myProfile.username){
-      const second=list.find(x=>x.key!==myProfile.username)||list[1];
+      const second=list.find(x=>x.key!==myProfile.username);
+      if(!second)return;
       const code=Math.random().toString(36).substring(2,8).toUpperCase();
-      const rref=db.ref('rooms/'+code);
-      const rs=await rref.once('value');
-      if(rs.exists())return;
-      await rref.set({status:'waiting',host:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating,title:myProfile.title},tournamentId:null,createdAt:Date.now()});
+      const rref=db.ref('rooms/'+code);const rs=await rref.once('value');if(rs.exists())return;
+      await rref.set({status:'waiting',host:{id:myProfile.id,name:myProfile.name,rating:myProfile.rating},createdAt:Date.now()});
       await mm.child(myProfile.username).update({roomCode:code});
       await mm.child(second.key).update({roomCode:code});
     }
   });
 }
-function cancelFindGame(){
-  if(mmRef&&myProfile){mmRef.child(myProfile.username).remove().catch(()=>{});}
-  if(mmRef&&mmListener){mmRef.off('value',mmListener);}
-  mmRef=null;mmListener=null;
-  showOnlineMenu();
-}
+function cancelFindGame(){if(mmRef&&myProfile)mmRef.child(myProfile.username).remove().catch(()=>{});if(mmRef&&mmListener)mmRef.off('value',mmListener);mmRef=null;mmListener=null;showOnlineMenu();}
 
-/* TOURNAMENTS */
-async function loadTournaments(){
-  if(!db)return;
-  try{const snap=await db.ref('tournaments').once('value');allTournaments=[];snap.forEach(ch=>allTournaments.push({id:ch.key,...ch.val()}));allTournaments.sort((a,b)=>(b.created||0)-(a.created||0));}catch(e){allTournaments=[];}
+/* ==== ANALYSIS ==== */
+function classifyMove(stateBefore,move){
+  const playerColor=stateBefore.turn;
+  const legal=genLegal(stateBefore);
+  if(legal.length<2)return {label:'',class:'normal'};
+  const oldBot=botColor;botColor=playerColor;
+  const bestMove=findBestMove(stateBefore,2);
+  botColor=oldBot;
+  if(!bestMove)return {label:'',class:'normal'};
+  const bestAfter=makeMove(stateBefore,bestMove);
+  const bestEval=evaluatePosition(bestAfter.b,playerColor);
+  const actualAfter=makeMove(stateBefore,move);
+  const actualEval=evaluatePosition(actualAfter.b,playerColor);
+  const diff=bestEval-actualEval;
+  if(diff>300)return {label:'??',class:'blunder'};
+  if(diff>150)return {label:'?',class:'mistake'};
+  if(diff>50)return {label:'?!',class:'inaccuracy'};
+  return {label:'',class:'normal'};
 }
-async function adminCreateTournament(){
-  if(!isAdmin())return;
-  const name=prompt('Название турнира:');if(!name||!name.trim())return;
-  const type=prompt('Тип: swiss (швейцарка) или playoff (плей-офф):','swiss');
-  if(type!=='swiss'&&type!=='playoff'){alert('Введите swiss или playoff');return;}
-  let rounds=3,size=8;
-  if(type==='swiss'){rounds=parseInt(prompt('Число раундов:','3'));if(!rounds||rounds<1||rounds>10){alert('Неверно');return;}}
-  else{size=parseInt(prompt('Размер сетки (4 или 8):','8'));if(size!==4&&size!==8){alert('Только 4 или 8');return;}}
-  const p1=parseInt(prompt('Приз за 1 место (ELO):','100'));if(isNaN(p1)||p1<0){alert('Неверно');return;}
-  const p2=parseInt(prompt('Приз за 2 место (ELO):','50'));if(isNaN(p2)||p2<0){alert('Неверно');return;}
-  const p3=parseInt(prompt('Приз за 3 место (ELO):','25'));if(isNaN(p3)||p3<0){alert('Неверно');return;}
-  if(!await ensureFirebase())return;
-  const id='t_'+Math.random().toString(36).substring(2,12);
-  await db.ref('tournaments/'+id).set({name:name.trim(),type,rounds,size,prizes:{1:p1,2:p2,3:p3},active:true,started:false,created:Date.now(),participants:{},currentRound:0,roundsData:{},bracket:{}});
-  alert('Турнир создан.');showAdminPanel();
-}
-async function showTournaments(){
-  showScreen('tournamentsScreen');const list=document.getElementById('tournamentsList');
-  list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Загрузка...</div>';
-  if(!await ensureFirebase())return;await loadTournaments();
-  if(!allTournaments.length){list.innerHTML='<div style="padding:20px;color:var(--text-dim)">Пока нет турниров.</div>';return;}
-  list.innerHTML=allTournaments.map(t=>{
-    const ps=t.participants?Object.keys(t.participants):[];
-    const joined=myProfile&&t.participants&&t.participants[myProfile.username];
-    const status=t.active?'<span style="color:#4ade80">● Активен</span>':'<span style="color:#666">● Завершён</span>';
-    const typeStr=t.type==='playoff'?`Плей-офф (${t.size||8})`:`Швейцарка (${t.rounds||3} раундов)`;
-    let actions='';
-    if(t.active){
-      if(!t.started){
-        actions=joined?`<div class="admin-actions"><button onclick="leaveTournament('${t.id}')">Покинуть</button></div>`:`<div class="admin-actions"><button style="background:var(--accent);color:#fff" onclick="joinTournament('${t.id}')">Участвовать</button></div>`;
-      }else{
-        let myPair=null;
-        if(t.type==='swiss'&&t.roundsData&&t.roundsData[t.currentRound]){
-          const pr=t.roundsData[t.currentRound].pairings||[];
-          for(let i=0;i<pr.length;i++){if(pr[i].a===myProfile.username||pr[i].b===myProfile.username){myPair={pair:pr[i],idx:i,round:t.currentRound};break;}}
-        }else if(t.type==='playoff'&&t.bracket&&t.bracket[t.currentRound]){
-          const pr=t.bracket[t.currentRound];
-          for(let i=0;i<pr.length;i++){if(pr[i].a===myProfile.username||pr[i].b===myProfile.username){myPair={pair:pr[i],idx:i,round:t.currentRound};break;}}
-        }
-        if(myPair&&myPair.pair&&!myPair.pair.winner&&myPair.pair.roomCode){
-          actions=`<div class="admin-actions"><button style="background:#15803d;color:#fff" onclick="joinOnlineRoom('${myPair.pair.roomCode}')">🎯 Перейти в партию</button></div>`;
-        }
-      }
+function openAnalysis(){
+  if(!history.length){alert('Сыграйте партию сначала');return;}
+  const list=document.getElementById('analysisList');
+  list.innerHTML='<div style="padding:12px;color:var(--text-dim)">Анализ...</div>';
+  document.getElementById('analysisModal').classList.add('show');
+  setTimeout(()=>{
+    const items=[];
+    for(let i=0;i<history.length;i++){
+      const h=history[i];
+      const cls=classifyMove(h.state,h.move);
+      items.push(`<div class="analysis-move ${cls.class}" onclick="showAnalysisMove(${i})"><span class="analysis-move-num">${i+1}.</span><span>${h.san}</span><span class="analysis-label">${cls.label}</span></div>`);
     }
-    let winnersStr='';if(!t.active&&t.winners)winnersStr=`<div class="admin-stats">🥇 <b>${escapeHtml(t.winners[1]||'—')}</b> · 🥈 <b>${escapeHtml(t.winners[2]||'—')}</b> · 🥉 <b>${escapeHtml(t.winners[3]||'—')}</b></div>`;
-    return `<div class="t-row"><div><b>${escapeHtml(t.name)}</b> ${status} <span class="t-type">${typeStr}</span></div><div class="admin-stats">🥇 ${t.prizes?.[1]||0} · 🥈 ${t.prizes?.[2]||0} · 🥉 ${t.prizes?.[3]||0} ELO · Участников: ${ps.length}${t.started?' · Раунд '+(t.currentRound||0):''}</div>${winnersStr}${actions}</div>`;
+    list.innerHTML=items.join('');
+  },50);
+}
+function showAnalysisMove(i){
+  const h=history[i];
+  const stateAfter=makeMove(h.state,h.move);
+  const playerColor=h.state.turn;
+  const oldBot=botColor;botColor=playerColor;
+  const bestMove=findBestMove(h.state,2);
+  botColor=oldBot;
+  // показать состояние, стрелку и подсказку
+  state={b:cloneBoard(stateAfter.b),turn:stateAfter.turn,castling:stateAfter.castling,ep:stateAfter.ep,halfmove:stateAfter.halfmove,fullmove:stateAfter.fullmove};
+  lastMove=h.move;selected=null;moves=[];
+  render();
+  if(bestMove)drawArrow(bestMove.from,bestMove.to,'#22c55e');
+  else clearArrows();
+  alert(`Ход ${i+1}: ${h.san}\nЛучший ход: ${bestMove?sanFor(h.state,bestMove):'—'}`);
+}
+function drawArrow(from,to,color){
+  const svg=document.getElementById('boardArrows');
+  if(!svg)return;
+  svg.innerHTML='';
+  const cell=100;
+  const x1=(from.c+0.5)*cell, y1=(from.r+0.5)*cell;
+  const x2=(to.c+0.5)*cell, y2=(to.r+0.5)*cell;
+  const angle=Math.atan2(y2-y1,x2-x1);
+  const len=Math.hypot(x2-x1,y2-y1);
+  const arrowLen=30;
+  const ex=x2-Math.cos(angle)*arrowLen;
+  const ey=y2-Math.sin(angle)*arrowLen;
+  const defs=`<defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="${color}"/></marker></defs>`;
+  svg.innerHTML=defs+`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${color}" stroke-width="10" stroke-opacity="0.75" marker-end="url(#ah)" stroke-linecap="round"/>`;
+}
+function clearArrows(){const svg=document.getElementById('boardArrows');if(svg)svg.innerHTML='';}
+
+/* ==== TRAINING ==== */
+const PUZZLES=[
+  {name:'Мат Легаля',setup:['e4','e5','Bc4','Nc6','Nf3','d6'],solution:'Nc3',hint:'Готовим жертву ферзя'},
+  {name:'Детский мат',setup:['e4','e5','Bc4','Nc6','Qh5','Nf6'],solution:'Qxf7#',hint:'Ищем мат в 1'}
+];
+const OPENINGS=[
+  {name:'Итальянская партия',moves:[{san:'e4',comment:'Захват центра'},{san:'e5',comment:'Симметрично'},{san:'Nf3',comment:'Развитие коня'},{san:'Nc6',comment:'Защита пешки'},{san:'Bc4',comment:'На f7 — слабое место'},{san:'Bc5',comment:'Симметрично'}]},
+  {name:'Испанская партия',moves:[{san:'e4',comment:'Классика'},{san:'e5',comment:''},{san:'Nf3',comment:''},{san:'Nc6',comment:''},{san:'Bb5',comment:'Давим на коня'},{san:'a6',comment:'Заставляет определиться'}]},
+  {name:'Сицилианская защита',moves:[{san:'e4',comment:''},{san:'c5',comment:'Асимметрия — чёрные борются за победу'},{san:'Nf3',comment:''},{san:'d6',comment:''},{san:'d4',comment:''},{san:'cxd4',comment:'Размен'}]}
+];
+const HISTORIC=[
+  {name:'Опера Морфи (1858)',desc:'Морфи жертвует ферзя и ставит мат',moves:['e4','e5','Nf3','d6','Bc4','Bg4','Nc3','g6','Nxe5','Bxd1','Bxf7+','Ke7','Nd5#']},
+  {name:'Бессмертная партия (1851)',desc:'Андерсен жертвует всё',moves:['e4','e5','f4','exf4','Bc4','Qh4+','Kf1','b5','Bxb5','Nf6','Nf3','Qh6','d3','Nh5','Nh4','Qg5','Nf5','c6','g4','Nf6','Rg1','cxb5','h4','Qg6','h5','Qg5','Qf3','Ng8','Bxf4','Qf6','Nc3','Bc5','Nd5','Qxb2','Bd6','Bxg1','e5','Qa1+','Ke2','Na6','Nxg7+','Kd8','Qf6+','Nxf6','Be7#']}
+];
+let trainingCurrentMoves=[];
+function showTraining(){showScreen('trainingScreen');showTrainingTab('puzzles');}
+function showTrainingTab(tab){
+  document.querySelectorAll('#trainingScreen .tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  const c=document.getElementById('trainingContent');
+  if(tab==='puzzles'){
+    c.innerHTML=PUZZLES.map((p,i)=>`<div class="card" onclick="startPuzzle(${i})" style="margin-bottom:8px"><span class="ico">🎯</span><div class="ttl">${p.name}</div><div class="sub">Найдите лучший ход</div></div>`).join('');
+  }else if(tab==='openings'){
+    c.innerHTML=OPENINGS.map((o,i)=>`<div class="card" onclick="startOpening(${i})" style="margin-bottom:8px"><span class="ico">📖</span><div class="ttl">${o.name}</div><div class="sub">${o.moves.length} ходов</div></div>`).join('');
+  }else{
+    c.innerHTML=HISTORIC.map((h,i)=>`<div class="card" onclick="startHistoric(${i})" style="margin-bottom:8px"><span class="ico">📜</span><div class="ttl">${h.name}</div><div class="sub">${h.desc}</div></div>`).join('');
+  }
+}
+function closeTrainingModal(){document.getElementById('trainingModal').classList.remove('show');}
+function startPuzzle(i){
+  const p=PUZZLES[i];
+  // Применить setup ходов
+  let st=newState();
+  for(const san of p.setup){
+    const m=findMoveBySan(st,san);
+    if(m)st=makeMove(st,m);
+  }
+  state={b:cloneBoard(st.b),turn:st.turn,castling:st.castling,ep:st.ep,halfmove:st.halfmove,fullmove:st.fullmove};
+  selected=null;moves=[];lastMove=null;gameOver=null;history=[];botLevel=null;onlineMode=false;
+  render();showScreen('gameScreen');
+  document.getElementById('trainingModal').classList.remove('show');
+  statusEl.textContent='Найдите: '+p.hint;
+  // Проверка решения будет при следующем ходе
+  window.puzzleSolution=p.solution;
+  window.puzzleActive=true;
+  // Перехватываем ходы
+}
+function findMoveBySan(st,san){
+  const legal=genLegal(st);
+  for(const m of legal){if(sanFor(st,m)===san)return m;}
+  return null;
+}
+function startOpening(i){
+  const o=OPENINGS[i];
+  let st=newState();
+  const body=document.getElementById('trainingBody');
+  body.innerHTML=o.moves.map((m,idx)=>`<div class="admin-row" style="margin-bottom:4px"><b>${idx+1}. ${m.san}</b> — <span style="color:var(--text-dim)">${m.comment||'—'}</span></div>`).join('');
+  document.getElementById('trainingTitle').textContent=o.name;
+  document.getElementById('trainingModal').classList.add('show');
+}
+function startHistoric(i){
+  const h=HISTORIC[i];
+  let st=newState();
+  const body=document.getElementById('trainingBody');
+  let html=h.moves.map((san,idx)=>{
+    const m=findMoveBySan(st,san);
+    if(!m)return '';
+    const desc=sanFor(st,m);
+    st=makeMove(st,m);
+    return `<div class="admin-row" style="margin-bottom:4px"><b>${Math.floor(idx/2)+1}${idx%2===0?'.':''} ${desc}</b></div>`;
   }).join('');
-}
-async function joinTournament(id){
-  if(!myProfile||!await ensureFirebase())return;
-  const tref=db.ref('tournaments/'+id);const s=await tref.once('value');const t=s.val();
-  if(t.type==='playoff'&&t.size){const ps=Object.keys(t.participants||{});if(ps.length>=t.size){alert('Турнир заполнен');return;}}
-  await db.ref(`tournaments/${id}/participants/${myProfile.username}`).set({name:myProfile.name,rating:myProfile.rating,points:0,wins:0,losses:0,draws:0});
-  showTournaments();
-}
-async function leaveTournament(id){if(!await ensureFirebase())return;await db.ref(`tournaments/${id}/participants/${myProfile.username}`).remove();showTournaments();}
-async function adminStartTournament(id){
-  if(!isAdmin()||!await ensureFirebase())return;
-  const ref=db.ref('tournaments/'+id),snap=await ref.once('value');if(!snap.exists())return;
-  const t=snap.val();if(t.started){alert('Уже запущен');return;}
-  const ps=Object.keys(t.participants||{});
-  if(t.type==='swiss'){
-    if(ps.length<2){alert('Нужно минимум 2 участника');return;}
-    await ref.update({started:true,currentRound:1});
-    await formSwissRound(id,1,ps);
-  }else{
-    if(t.size!==4&&t.size!==8){alert('Размер только 4 или 8');return;}
-    if(ps.length<t.size){alert('Нужно '+t.size+' участников');return;}
-    await ref.update({started:true,currentRound:1});
-    await formPlayoffRound(id,1,ps,t.size);
-  }
-  alert('Турнир запущен. Раунд 1.');showAdminPanel();
-}
-async function formSwissRound(id,round,ps){
-  const players=[...ps];
-  const snap=await db.ref('tournaments/'+id+'/participants').once('value');
-  const pts={};snap.forEach(ch=>{const v=ch.val();pts[ch.key]=(v.points||0);});
-  players.sort((a,b)=>(pts[b]||0)-(pts[a]||0));
-  const pairings=[];
-  for(let i=0;i<players.length;i+=2){
-    const a=players[i],b=players[i+1]||null;
-    if(!b){pairings.push({a,b:null,roomCode:null,winner:a,bye:true});continue;}
-    const code=await createTournamentRoomInternal(id,round,pairings.length);
-    pairings.push({a,b,roomCode:code,winner:null});
-  }
-  await db.ref(`tournaments/${id}/roundsData/${round}`).set({pairings});
-}
-async function formPlayoffRound(id,round,ps,size){
-  const players=[...ps].sort(()=>Math.random()-0.5).slice(0,size);
-  const pairings=[];
-  for(let i=0;i<players.length;i+=2){
-    const a=players[i],b=players[i+1]||null;
-    if(!b){pairings.push({a,b:null,roomCode:null,winner:a,bye:true});continue;}
-    const code=await createTournamentRoomInternal(id,round,pairings.length);
-    pairings.push({a,b,roomCode:code,winner:null});
-  }
-  await db.ref(`tournaments/${id}/bracket/${round}`).set(pairings);
-}
-async function createTournamentRoomInternal(tournamentId,round,pairIndex){
-  const code=Math.random().toString(36).substring(2,8).toUpperCase();
-  const ref=db.ref('rooms/'+code);
-  const snap=await ref.once('value');if(snap.exists())return createTournamentRoomInternal(tournamentId,round,pairIndex);
-  await ref.set({status:'waiting',host:{id:'tournament',name:'Турнир',rating:0,title:null},tournamentId,round,pairIndex,createdAt:Date.now()});
-  return code;
-}
-async function adminAdvanceTournament(id){
-  if(!isAdmin()||!await ensureFirebase())return;
-  const ref=db.ref('tournaments/'+id),snap=await ref.once('value');if(!snap.exists())return;
-  const t=snap.val();if(!t.started){alert('Сначала запустите');return;}
-  const round=t.currentRound||1;
-  let pairs=[];
-  if(t.type==='swiss')pairs=(t.roundsData&&t.roundsData[round]&&t.roundsData[round].pairings)||[];
-  else pairs=(t.bracket&&t.bracket[round])||[];
-  const unfinished=pairs.filter(p=>p.b&&p.winner===null);
-  if(unfinished.length){alert('Не все партии раунда завершены');return;}
-  const pref=db.ref('tournaments/'+id+'/participants');
-  const psnap=await pref.once('value');
-  const updates={};
-  pairs.forEach(p=>{
-    if(p.bye)return;
-    const a=p.a,b=p.b;
-    if(p.winner===a){updates[a]=(updates[a]||0)+1;}
-    else if(p.winner===b){updates[b]=(updates[b]||0)+1;}
-    else {updates[a]=(updates[a]||0)+0.5;updates[b]=(updates[b]||0)+0.5;}
-  });
-  for(const [u,add] of Object.entries(updates)){
-    const cur=(psnap.val()[u]&&psnap.val()[u].points)||0;
-    await db.ref(`tournaments/${id}/participants/${u}`).update({points:cur+add}).catch(()=>{});
-  }
-  if(t.type==='swiss'){
-    if(round>=t.rounds){await finishTournament(id);return;}
-    const ps=Object.keys(psnap.val()||{});
-    await ref.update({currentRound:round+1});
-    await formSwissRound(id,round+1,ps);
-    alert('Раунд '+(round+1)+' сформирован');
-  }else{
-    const winners=[];
-    pairs.forEach(p=>{if(p.winner)winners.push(p.winner);});
-    if(winners.length===1){await finishTournament(id);return;}
-    await ref.update({currentRound:round+1});
-    await formPlayoffRound(id,round+1,winners,winners.length);
-    alert('Круг '+(round+1)+' сформирован');
-  }
-  showAdminPanel();
-}
-async function finishTournament(id){
-  const ref=db.ref('tournaments/'+id),snap=await ref.once('value');const t=snap.val();
-  const ps=Object.keys(t.participants||{});
-  const arr=ps.map(u=>({u,...t.participants[u]}));
-  arr.sort((a,b)=>(b.points||0)-(a.points||0)||(b.wins||0)-(a.wins||0));
-  const winners={1:arr[0]?.u,2:arr[1]?.u,3:arr[2]?.u};
-  const prizes=t.prizes||{};
-  for(let i=1;i<=3;i++){
-    const u=winners[i],pr=prizes[i]||0;
-    if(u&&pr>0){
-      try{const ur=db.ref('users/'+u),us=await ur.once('value');if(us.exists()){const d=us.val(),nr=(d.rating||START_RATING)+pr;await ur.update({rating:nr});await db.ref('players/u_'+u).update({rating:nr});}}catch(e){}
-    }
-  }
-  await ref.update({active:false,ended:Date.now(),winners});
-  alert('Турнир завершён.');
-  showAdminPanel();
-}
-async function adminDeleteTournament(id){if(!isAdmin()||!await ensureFirebase())return;if(!confirm('Удалить турнир?'))return;await db.ref('tournaments/'+id).remove();showAdminPanel();}
-async function updateTournamentStandings(result){
-  if(!currentRoomTournamentId||!myProfile||!db)return;
-  try{
-    const tref=db.ref('tournaments/'+currentRoomTournamentId);
-    const ts=await tref.once('value');const t=ts.val();if(!t)return;
-    const round=currentRoomRound||1;
-    let pairs,key;
-    if(t.type==='swiss'){pairs=(t.roundsData&&t.roundsData[round]&&t.roundsData[round].pairings)||[];key='roundsData';}
-    else{pairs=(t.bracket&&t.bracket[round])||[];key='bracket';}
-    const myU=myProfile.username;
-    let idx=-1;
-    for(let i=0;i<pairs.length;i++){
-      if(pairs[i].a===myU||pairs[i].b===myU){idx=i;break;}
-    }
-    if(idx>=0){
-      const p=pairs[idx];
-      if(result==='draw')p.winner='draw';
-      else if(result==='win')p.winner=myU;
-      else {
-        const opp=p.a===myU?p.b:p.a;
-        p.winner=opp;
-      }
-      await db.ref(`tournaments/${currentRoomTournamentId}/${key}/${round}`).set(pairs);
-    }
-  }catch(e){}
+  document.getElementById('trainingTitle').textContent=h.name;
+  body.innerHTML=html;
+  document.getElementById('trainingModal').classList.add('show');
 }
 
-/* SETTINGS */
+/* ==== SETTINGS ==== */
 function openSettings(){
   if(!myProfile)return;settingsModal.classList.add('show');
   settingsModal.querySelectorAll('[data-skin]').forEach(b=>b.classList.toggle('active',b.dataset.skin===settings.pieceSkin));
@@ -943,7 +1033,7 @@ function openSettings(){
   settingsModal.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===settings.theme));
   settingsModal.querySelectorAll('[data-wall]').forEach(b=>b.classList.toggle('active',b.dataset.wall===settings.wall));
   document.getElementById('nameInput').value=myProfile.name;document.getElementById('nameInput').disabled=!!lockedNameFor(myProfile.username||'');
-  const ai=document.getElementById('settingsAccountInfo');if(ai)ai.textContent='Логин: '+myProfile.username+' · ELO: '+myProfile.rating;
+  document.getElementById('settingsAccountInfo').textContent='Логин: '+myProfile.username+' · ELO: '+myProfile.rating;
 }
 function closeSettings(){settingsModal.classList.remove('show');}
 function toggleSound(){settings.sound=!settings.sound;saveSettings();applySettings();openSettings();}
@@ -955,7 +1045,7 @@ settingsModal.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>{settings
 settingsModal.addEventListener('click',e=>{if(e.target===settingsModal)closeSettings();});
 document.getElementById('nameInput').addEventListener('change',e=>{if(!myProfile)return;const ln=lockedNameFor(myProfile.username||'');if(ln){myProfile.name=ln;e.target.value=ln;}else myProfile.name=e.target.value.trim()||myProfile.username;saveProfile(myProfile);updateProfileUI();pushMyProfileToFirebase();updateUserInFirebase();});
 
-/* START */
+/* ==== START ==== */
 applySettings();reset();initAuth();
 </script>
 </body>
